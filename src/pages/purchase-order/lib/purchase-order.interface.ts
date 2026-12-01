@@ -131,6 +131,10 @@ export interface PurchaseOrderDetailResource {
   product_id: number;
   product_name: string;
   quantity_requested: number;
+  // Acumulados que envía el backend al elegir la orden en una compra
+  quantity_requested_total?: number;
+  quantity_purchased_total?: number;
+  quantity_pending_total?: number;
   unit_price_estimated: string;
   subtotal_estimated: string;
   created_at: string;

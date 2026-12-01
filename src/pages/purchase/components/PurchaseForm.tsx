@@ -428,8 +428,16 @@ export const PurchaseForm = ({
 
     // Auto-llenar detalles de la orden de compra
     if (selectedPO.details && selectedPO.details.length > 0) {
-      const poDetails: DetailRow[] = selectedPO.details.map((detail) => {
-        const quantity = parseFloat(detail.quantity_requested.toString());
+      // Solo lo pendiente: si el backend informa pendiente, se usa ese valor
+      // y se omiten los ítems ya comprados por completo.
+      const pendingQty = (d: (typeof selectedPO.details)[number]) =>
+        d.quantity_pending_total ?? Number(d.quantity_requested);
+
+      const poDetails: DetailRow[] = selectedPO.details
+        .filter((detail) => pendingQty(detail) > 0)
+        .map((detail) => {
+        const pending = pendingQty(detail);
+        const quantity = pending;
         const rawUnitPrice = parseFloat(detail.unit_price_estimated);
 
         let subtotal, tax, total;
@@ -450,7 +458,7 @@ export const PurchaseForm = ({
         return {
           product_id: detail.product_id.toString(),
           product_name: detail.product_name,
-          quantity: detail.quantity_requested.toString(),
+          quantity: pending.toString(),
           unit_price: String(rawUnitPrice),
           tax,
           subtotal,
