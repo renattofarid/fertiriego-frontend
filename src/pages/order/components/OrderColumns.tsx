@@ -81,6 +81,16 @@ export const getOrderColumns = ({
     ),
   },
   {
+    accessorKey: "order_purchase",
+    header: "Orden Compra",
+    cell: ({ row }) =>
+      row.original.order_purchase ? (
+        <Badge variant="outline" className="font-mono">
+          {row.original.order_purchase}
+        </Badge>
+      ) : null,
+  },
+  {
     accessorKey: "currency",
     header: "Moneda",
     cell: ({ row }) => <Badge variant="outline">{row.original.currency}</Badge>,

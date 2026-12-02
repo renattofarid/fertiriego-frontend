@@ -58,6 +58,7 @@ export const OrderEditPage = () => {
     currency: data.currency,
     address: data.address || "",
     observations: data.observations || "",
+    order_purchase: data.order_purchase || "",
     quotation_id: data.quotation_id?.toString() || "",
     tipo_cambio: data.tipo_cambio?.toString() ?? "",
   });

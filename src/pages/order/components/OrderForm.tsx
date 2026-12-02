@@ -139,6 +139,7 @@ export const OrderForm = ({
       address: "",
       warehouse_id: "",
       observations: "",
+      order_purchase: "",
       status: "Pendiente",
       quotation_id: "",
       customer_id: "",
@@ -325,6 +326,7 @@ export const OrderForm = ({
         form.setValue("tipo_cambio", quotation.tipo_cambio.toString());
       }
       form.setValue("observations", quotation.observations || "");
+      form.setValue("order_purchase", quotation.order_purchase || "");
 
       
       const quotationWarehouseFromList = warehousesList.find(
@@ -467,6 +469,7 @@ export const OrderForm = ({
       warehouse_id: parseInt(formData.warehouse_id),
       user_id: user?.id || 1,
       observations: formData.observations || "",
+      order_purchase: formData.order_purchase || "",
       status: formData.status,
       customer_id: parseInt(formData.customer_id),
       ...(formData.quotation_id && {
@@ -690,6 +693,13 @@ export const OrderForm = ({
                 <RefreshCw className="h-4 w-4" />
               </Button>
             </div>
+
+            <FormInput
+              control={form.control}
+              name="order_purchase"
+              label="Orden de Compra"
+              placeholder="Número de orden de compra"
+            />
 
             <FormField
               control={form.control}

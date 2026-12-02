@@ -72,6 +72,7 @@ export interface OrderResource {
     deleted_at: string | null;
   };
   observations: string;
+  order_purchase?: string | null;
   status: string;
   quotation_id: number | null;
   quotation: {
@@ -212,6 +213,7 @@ export interface CreateOrderRequest {
   warehouse_id: number;
   user_id: number;
   observations: string;
+  order_purchase?: string;
   quotation_id?: number;
   customer_id: number;
   tipo_cambio?: number;
@@ -226,6 +228,7 @@ export interface UpdateOrderRequest {
   address?: string;
   warehouse_id?: number;
   observations?: string;
+  order_purchase?: string;
   quotation_id?: number;
   customer_id?: number;
   tipo_cambio?: number;

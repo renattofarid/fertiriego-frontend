@@ -313,6 +313,11 @@ export default function OrderDetailPage() {
                   {order.tipo_cambio}
                 </InfoRow>
               )}
+              {order.order_purchase && (
+                <InfoRow label="Orden de Compra">
+                  <span className="font-mono text-xs">{order.order_purchase}</span>
+                </InfoRow>
+              )}
               {order.quotation && (
                 <>
                   <Separator className="my-2" />
