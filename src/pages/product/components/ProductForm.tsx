@@ -38,6 +38,9 @@ import { useUnit } from "@/pages/unit/lib/unit.hook";
 import { useProductType } from "@/pages/product-type/lib/product-type.hook";
 import { useCategory } from "@/pages/category/lib/category.hook";
 import { useBrand } from "@/pages/brand/lib/brand.hook";
+import BrandModal from "@/pages/brand/components/BrandModal";
+import { BRAND } from "@/pages/brand/lib/brand.interface";
+import { useQueryClient } from "@tanstack/react-query";
 import { FormSelectAsync } from "@/components/FormSelectAsync";
 
 interface ProductFormProps {
@@ -69,6 +72,8 @@ export const ProductForm = ({
   // Modal states
   const [isProductTypeModalOpen, setIsProductTypeModalOpen] = useState(false);
   const [isUnitModalOpen, setIsUnitModalOpen] = useState(false);
+  const [isBrandModalOpen, setIsBrandModalOpen] = useState(false);
+  const queryClient = useQueryClient();
 
   // Refetch hooks
   const { refetch: refetchProductTypes } = useProductType();
@@ -215,19 +220,31 @@ export const ProductForm = ({
             </Button>
           </div>
 
-          <FormSelectAsync
-            control={form.control}
-            name="brand_id"
-            label="Marca"
-            placeholder="Seleccione una marca"
-            required
-            useQueryHook={useBrand}
-            mapOptionFn={(brand: BrandResource) => ({
-              value: brand.id.toString(),
-              label: brand.name,
-            })}
-            defaultOption={brandDefaultOption}
-          />
+          <div className="flex gap-2 items-end">
+            <div className="flex-1 truncate">
+              <FormSelectAsync
+                control={form.control}
+                name="brand_id"
+                label="Marca"
+                placeholder="Seleccione una marca"
+                required
+                useQueryHook={useBrand}
+                mapOptionFn={(brand: BrandResource) => ({
+                  value: brand.id.toString(),
+                  label: brand.name,
+                })}
+                defaultOption={brandDefaultOption}
+              />
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={() => setIsBrandModalOpen(true)}
+            >
+              <Plus className="h-4 w-4" />
+            </Button>
+          </div>
 
           <div className="flex gap-2 items-end">
             <div className="flex-1 truncate">
@@ -432,6 +449,18 @@ export const ProductForm = ({
             refetchProductTypes();
           }}
           title="Nuevo Tipo de Producto"
+          mode="create"
+        />
+      )}
+
+      {isBrandModalOpen && (
+        <BrandModal
+          open={isBrandModalOpen}
+          onClose={() => {
+            setIsBrandModalOpen(false);
+            queryClient.invalidateQueries({ queryKey: [BRAND.QUERY_KEY] });
+          }}
+          title="Nueva Marca"
           mode="create"
         />
       )}
