@@ -6,7 +6,7 @@ import DataTablePagination from "@/components/DataTablePagination";
 import { DEFAULT_PER_PAGE } from "@/lib/core.constants";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { WarehouseKardexResource } from "../lib/warehouse-kardex.interface";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Info } from "lucide-react";
 import { getDocumentTypeLabel } from "../lib/warehouse-document.constants";

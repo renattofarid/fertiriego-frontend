@@ -6,7 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { startOfMonth, endOfMonth, subMonths, format } from "date-fns";
 import { GeneralModal } from "@/components/GeneralModal";
 import { Form, FormMessage } from "@/components/ui/form";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Loader } from "lucide-react";
 import { DatePickerFormField } from "@/components/DatePickerFormField";
 import { FormSelectAsync } from "@/components/FormSelectAsync";

@@ -6,7 +6,7 @@ import DataTablePagination from "@/components/DataTablePagination";
 import { DEFAULT_PER_PAGE } from "@/lib/core.constants";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { ValuatedInventoryItem } from "../lib/warehouse-kardex.interface";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { SearchableSelect } from "@/components/SearchableSelect";
 import { useAllWarehouses } from "@/pages/warehouse/lib/warehouse.hook";
 import ValuatedInventorySummary from "./ValuatedInventorySummary";

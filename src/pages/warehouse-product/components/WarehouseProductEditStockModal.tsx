@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { GeneralModal } from "@/components/GeneralModal";
 import { FormInput } from "@/components/FormInput";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { useUpdateWarehouseProductStock } from "../lib/warehouse-product.hook";
 import { Save } from "lucide-react";
 import {Form} from "@/components/ui/form";

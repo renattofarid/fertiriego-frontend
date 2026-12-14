@@ -1,4 +1,4 @@
-import type { BadgeProps } from "@/components/ui/badge";
+import type { BadgeProps } from "@/components/app/badge";
 
 export const URGENCY_STYLES: Record<
   string,

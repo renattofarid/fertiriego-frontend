@@ -15,7 +15,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useAllBoxes } from "@/pages/box/lib/box.hook";
 import { successToast, errorToast } from "@/lib/core.function";

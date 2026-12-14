@@ -6,7 +6,7 @@ import { PRODUCTION_ORDER, ProductionOrderDetailRoute } from "../lib/production-
 import type { ProductionOrderPendingItem } from "../lib/production-order.interface";
 import PageWrapper from "@/components/PageWrapper";
 import PageSkeleton from "@/components/PageSkeleton";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { DataTable } from "@/components/DataTable";
 import { ButtonAction } from "@/components/ButtonAction";
 import { ArrowLeft, Eye, ListChecks } from "lucide-react";

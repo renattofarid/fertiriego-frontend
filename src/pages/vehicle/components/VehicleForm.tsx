@@ -11,7 +11,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { vehicleSchema, type VehicleSchema } from "../lib/vehicle.schema";
 import { Loader } from "lucide-react";
 import { FormSelect } from "@/components/FormSelect";

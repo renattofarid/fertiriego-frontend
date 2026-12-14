@@ -12,8 +12,8 @@ import {
 } from "lucide-react";
 import PageWrapper from "@/components/PageWrapper";
 import TitleFormComponent from "@/components/TitleFormComponent";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/app/button";
+import { Badge } from "@/components/app/badge";
 import { Progress } from "@/components/ui/progress";
 import { DataTable } from "@/components/DataTable";
 import DataTablePagination from "@/components/DataTablePagination";

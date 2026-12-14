@@ -36,7 +36,7 @@ import {
 } from "../lib/dashboard.constants";
 import { DashboardSuggestionsColumns } from "./DashboardSuggestionsColumns";
 import TitleComponent from "@/components/TitleComponent";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import {
   ChartContainer,
   ChartTooltip,

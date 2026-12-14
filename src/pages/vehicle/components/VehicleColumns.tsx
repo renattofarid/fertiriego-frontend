@@ -1,7 +1,7 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import type { VehicleResource } from "../lib/vehicle.interface";
 import { Pencil } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { ColumnActions } from "@/components/SelectActions";
 import { ButtonAction } from "@/components/ButtonAction";
 import { DeleteButton } from "@/components/SimpleDeleteDialog";

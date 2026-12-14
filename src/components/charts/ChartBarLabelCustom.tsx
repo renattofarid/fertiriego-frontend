@@ -87,8 +87,10 @@ export function ChartBarLabelCustom({ title, subtitle, data, valueFormatter, col
                 offset={8}
                 className="fill-foreground"
                 fontSize={12}
-                formatter={(value: number) =>
-                  valueFormatter ? valueFormatter(value) : value.toLocaleString()
+                formatter={(value) =>
+                  valueFormatter
+                    ? valueFormatter(Number(value))
+                    : Number(value).toLocaleString()
                 }
               />
             </Bar>

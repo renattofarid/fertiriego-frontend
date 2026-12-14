@@ -1,12 +1,12 @@
 import { formatNumber } from "@/lib/formatCurrency";
 import type { WarehouseProductResource } from "../lib/warehouse-product.interface";
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { DeleteButton } from "@/components/SimpleDeleteDialog";
 import { ColumnActions } from "@/components/SelectActions";
 import {EditStockModal} from "./WarehouseProductEditStockModal"
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Pencil } from "lucide-react";
 import type { Row } from "@tanstack/react-table";
 

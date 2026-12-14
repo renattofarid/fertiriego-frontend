@@ -6,9 +6,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Pencil, Trash2 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import type { PurchaseOrderDetailResource } from "../lib/purchase-order.interface";
 import { usePurchaseOrderDetailStore } from "../lib/purchase-order-detail.store";
 import { successToast, errorToast } from "@/lib/core.function";

@@ -17,7 +17,7 @@ export type TypeDocument = z.infer<typeof typeDocumentSchema>;
 export type TypePerson = z.infer<typeof typePersonSchema>;
 export type Gender = z.infer<typeof genderSchema>;
 
-export const personCreateSchema = z
+const personBaseSchema = z
   .object({
     type_document: typeDocumentSchema,
 
@@ -107,145 +107,158 @@ export const personCreateSchema = z
       ),
 
     role_id: requiredStringId("Debe seleccionar un rol válido"),
-  })
-  .superRefine((data, ctx) => {
-    // Validación condicional para business_name (solo personas jurídicas)
-    if (data.type_person === "JURIDICA") {
-      if (!data.business_name || data.business_name.trim() === "") {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "La razón social es obligatoria para personas jurídicas",
-          path: ["business_name"],
-        });
-      }
-    }
-    if (data.type_person === "NATURAL") {
-      if (!data.names || data.names.trim() === "") {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "El nombre es obligatorio para personas naturales",
-          path: ["names"],
-        });
-      }
+  });
 
-      if (!data.father_surname || data.father_surname.trim() === "") {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "El apellido paterno es obligatorio para personas naturales",
-          path: ["father_surname"],
-        });
-      }
-      if (!data.mother_surname || data.mother_surname.trim() === "") {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "El apellido materno es obligatorio para personas naturales",
-          path: ["mother_surname"],
-        });
-      }
+// Zod no permite `.partial()` sobre un esquema con refinamientos: las reglas
+// condicionales se aplican por separado a crear y actualizar.
+const validatePerson = (
+  data: Partial<z.infer<typeof personBaseSchema>>,
+  ctx: z.RefinementCtx,
+) => {
+  const numberDocument = data.number_document ?? "";
 
-      // if (!data.ocupation || data.ocupation.trim() === "") {
-      //   ctx.addIssue({
-      //     code: z.ZodIssueCode.custom,
-      //     message: "La ocupación es obligatoria para personas naturales",
-      //     path: ["ocupation"],
-      //   });
-      // }
-    }
-
-    // Proveedores/personas EXTRANJERO: es una persona (no una empresa), así
-    // que se completan nombres y apellidos igual que NATURAL, pero el
-    // apellido materno queda opcional (no todos los países usan ese formato).
-    if (data.type_person === "EXTRANJERO") {
-      if (!data.names || data.names.trim() === "") {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "El nombre es obligatorio",
-          path: ["names"],
-        });
-      }
-      if (!data.father_surname || data.father_surname.trim() === "") {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "El apellido es obligatorio",
-          path: ["father_surname"],
-        });
-      }
-    }
-
-    // Para proveedores/personas EXTRANJERO el número de documento es libre:
-    // no es RUC ni DNI, así que no se le exige formato ni longitud fija.
-    if (data.type_person === "EXTRANJERO") {
-      return;
-    }
-
-    // Validaciones específicas por tipo de documento
-    if (data.type_document === "DNI") {
-      if (!/^[0-9]+$/.test(data.number_document)) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "El DNI solo puede contener números",
-          path: ["number_document"],
-        });
-      } else if (data.number_document.length !== 8) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "El DNI debe tener exactamente 8 dígitos",
-          path: ["number_document"],
-        });
-      }
-    }
-
-    if (data.type_document === "RUC") {
-      if (!/^[0-9]+$/.test(data.number_document)) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "El RUC solo puede contener números",
-          path: ["number_document"],
-        });
-      } else if (data.number_document.length !== 11) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "El RUC debe tener exactamente 11 dígitos",
-          path: ["number_document"],
-        });
-      }
-    }
-
-    if (data.type_document === "CE") {
-      if (!/^[0-9]+$/.test(data.number_document)) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "El Carnet de Extranjería solo puede contener números",
-          path: ["number_document"],
-        });
-      } else if (
-        data.number_document.length < 8 ||
-        data.number_document.length > 9
-      ) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "El Carnet de Extranjería debe tener entre 8 y 9 dígitos",
-          path: ["number_document"],
-        });
-      }
-    }
-
-    if (
-      data.type_document === "PASAPORTE" &&
-      (data.number_document.length < 8 || data.number_document.length > 11)
-    ) {
+  // Validación condicional para business_name (solo personas jurídicas)
+  if (data.type_person === "JURIDICA") {
+    if (!data.business_name || data.business_name.trim() === "") {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "El Pasaporte debe tener entre 8 y 11 caracteres",
+        message: "La razón social es obligatoria para personas jurídicas",
+        path: ["business_name"],
+      });
+    }
+  }
+  if (data.type_person === "NATURAL") {
+    if (!data.names || data.names.trim() === "") {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El nombre es obligatorio para personas naturales",
+        path: ["names"],
+      });
+    }
+
+    if (!data.father_surname || data.father_surname.trim() === "") {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El apellido paterno es obligatorio para personas naturales",
+        path: ["father_surname"],
+      });
+    }
+    if (!data.mother_surname || data.mother_surname.trim() === "") {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El apellido materno es obligatorio para personas naturales",
+        path: ["mother_surname"],
+      });
+    }
+
+    // if (!data.ocupation || data.ocupation.trim() === "") {
+    //   ctx.addIssue({
+    //     code: z.ZodIssueCode.custom,
+    //     message: "La ocupación es obligatoria para personas naturales",
+    //     path: ["ocupation"],
+    //   });
+    // }
+  }
+
+  // Proveedores/personas EXTRANJERO: es una persona (no una empresa), así
+  // que se completan nombres y apellidos igual que NATURAL, pero el
+  // apellido materno queda opcional (no todos los países usan ese formato).
+  if (data.type_person === "EXTRANJERO") {
+    if (!data.names || data.names.trim() === "") {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El nombre es obligatorio",
+        path: ["names"],
+      });
+    }
+    if (!data.father_surname || data.father_surname.trim() === "") {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El apellido es obligatorio",
+        path: ["father_surname"],
+      });
+    }
+  }
+
+  // Para proveedores/personas EXTRANJERO el número de documento es libre:
+  // no es RUC ni DNI, así que no se le exige formato ni longitud fija.
+  if (data.type_person === "EXTRANJERO") {
+    return;
+  }
+
+  // Validaciones específicas por tipo de documento
+  if (data.type_document === "DNI") {
+    if (!/^[0-9]+$/.test(numberDocument)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El DNI solo puede contener números",
+        path: ["number_document"],
+      });
+    } else if (numberDocument.length !== 8) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El DNI debe tener exactamente 8 dígitos",
         path: ["number_document"],
       });
     }
-  });
+  }
 
-export const personUpdateSchema = personCreateSchema.partial().extend({
-  business_name: personCreateSchema.shape.business_name
-    .optional()
-    .or(z.literal("")),
-});
+  if (data.type_document === "RUC") {
+    if (!/^[0-9]+$/.test(numberDocument)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El RUC solo puede contener números",
+        path: ["number_document"],
+      });
+    } else if (numberDocument.length !== 11) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El RUC debe tener exactamente 11 dígitos",
+        path: ["number_document"],
+      });
+    }
+  }
+
+  if (data.type_document === "CE") {
+    if (!/^[0-9]+$/.test(numberDocument)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El Carnet de Extranjería solo puede contener números",
+        path: ["number_document"],
+      });
+    } else if (
+      numberDocument.length < 8 ||
+      numberDocument.length > 9
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El Carnet de Extranjería debe tener entre 8 y 9 dígitos",
+        path: ["number_document"],
+      });
+    }
+  }
+
+  if (
+    data.type_document === "PASAPORTE" &&
+    (numberDocument.length < 8 || numberDocument.length > 11)
+  ) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "El Pasaporte debe tener entre 8 y 11 caracteres",
+      path: ["number_document"],
+    });
+  }
+};
+
+export const personCreateSchema = personBaseSchema.superRefine(validatePerson);
+
+export const personUpdateSchema = personBaseSchema
+  .partial()
+  .extend({
+    business_name: personBaseSchema.shape.business_name
+      .optional()
+      .or(z.literal("")),
+  })
+  .superRefine(validatePerson);
 
 export type PersonSchema = z.infer<typeof personCreateSchema>;

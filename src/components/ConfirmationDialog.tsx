@@ -56,7 +56,7 @@ export const ConfirmationDialog = ({
   return (
     <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
       <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>
-      <AlertDialogContent className="sm:max-w-md gap-3">
+      <AlertDialogContent className="sm:max-w-md! gap-3">
         <AlertDialogHeader className="gap-0">
           <div className="flex items-center gap-3">
             <div

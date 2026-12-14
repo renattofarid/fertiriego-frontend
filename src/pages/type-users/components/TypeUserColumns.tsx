@@ -1,6 +1,6 @@
 import type { TypeUserResource } from "../lib/typeUser.interface";
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { ColumnActions } from "@/components/SelectActions";
 import { ButtonAction } from "@/components/ButtonAction";
 import { Lock, Pencil } from "lucide-react";

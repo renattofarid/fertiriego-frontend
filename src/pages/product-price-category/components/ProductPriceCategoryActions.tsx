@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import ProductPriceCategoryModal from "./ProductPriceCategoryModal";
 import { Plus } from "lucide-react";
 import { PRODUCT_PRICE_CATEGORY } from "../lib/product-price-category.interface";

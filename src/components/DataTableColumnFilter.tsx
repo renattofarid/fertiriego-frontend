@@ -4,7 +4,7 @@ import {
   DropdownMenuTrigger,
   DropdownMenuContent,
 } from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Input } from "@/components/ui/input";
 import { Check, ChevronDown, Columns, ScanSearch } from "lucide-react";
 import { useReactTable, type Column } from "@tanstack/react-table";

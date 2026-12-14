@@ -26,7 +26,7 @@ import FormSkeleton from "./FormSkeleton";
 import { cn } from "@/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 
 const dataTableVariants = cva("hidden md:block w-full", {
   variants: {

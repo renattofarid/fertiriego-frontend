@@ -9,7 +9,7 @@ import {
   ListChecks,
 } from "lucide-react";
 import TitleComponent from "@/components/TitleComponent";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { DataTable } from "@/components/DataTable";
 import { DateRangePickerFilter } from "@/components/DateRangePickerFilter";
 import { SearchableSelect } from "@/components/SearchableSelect";

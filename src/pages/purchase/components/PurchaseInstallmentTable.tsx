@@ -7,9 +7,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Pencil, RefreshCw } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import {
   Tooltip,
   TooltipContent,

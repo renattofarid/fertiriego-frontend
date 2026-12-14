@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/app/button";
+import { Badge } from "@/components/app/badge";
 import { MapPin, Plus, Check, Loader } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { GeneralModal } from "@/components/GeneralModal";

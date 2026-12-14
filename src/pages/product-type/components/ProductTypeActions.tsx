@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Plus } from "lucide-react";
 
 interface ProductTypeActionsProps {

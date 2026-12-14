@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import ScheduleModal from "./ScheduleModal";
 import { Plus } from "lucide-react";
 import { SCHEDULE } from "../lib/schedule.interface";

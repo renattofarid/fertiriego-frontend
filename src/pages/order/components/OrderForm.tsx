@@ -11,7 +11,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { calcItemAmounts, roundTo4, roundTo8 } from "@/lib/saleCalculations";
 import { formatQuantityWithUnit, getDetailQuantityUnit } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
   FileText,
@@ -29,7 +29,7 @@ import type { QuotationResource } from "@/pages/quotation/lib/quotation.interfac
 import { useState, useEffect, useCallback, useRef } from "react";
 import { api } from "@/lib/config";
 import { FormInput } from "@/components/FormInput";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { AddProductSheet, type ProductDetail } from "./AddProductSheet";
 import {
   Table,

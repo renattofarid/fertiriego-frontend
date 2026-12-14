@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { UserResource } from "../lib/User.interface";
 import { ColumnActions } from "@/components/SelectActions";

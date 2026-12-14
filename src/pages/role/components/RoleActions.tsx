@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import RoleModal from "./RoleModal";
 import { Plus } from "lucide-react";
 import { ROLE } from "../lib/role.interface";

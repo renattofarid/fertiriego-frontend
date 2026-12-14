@@ -1,6 +1,6 @@
 import type { BoxShiftResource } from "../lib/box-shift.interface";
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { Eye, DoorClosed } from "lucide-react";
 import { formatCurrency } from "@/lib/formatCurrency";
 import { ButtonAction } from "@/components/ButtonAction";

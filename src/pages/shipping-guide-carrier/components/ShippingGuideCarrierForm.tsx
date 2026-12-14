@@ -9,7 +9,7 @@ import {
   UNIT_MEASUREMENTS,
 } from "../lib/shipping-guide-carrier.interface";
 import { shippingGuideCarrierSchema } from "../lib/shipping-guide-carrier.schema";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Form } from "@/components/ui/form";
 import { Plus, Trash2, Loader, Truck, MapPin, Pencil } from "lucide-react";
 import { FormSelect } from "@/components/FormSelect";

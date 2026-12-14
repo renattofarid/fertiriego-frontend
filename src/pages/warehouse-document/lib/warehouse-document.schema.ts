@@ -18,7 +18,7 @@ export const warehouseDocumentDetailSchema = z.object({
 const TRANSFER_TYPES = ["ENTRADA_TRANSFERENCIA", "SALIDA_TRANSFERENCIA"] as const;
 
 // Schema principal para crear documento
-export const warehouseDocumentSchemaCreate = z
+const warehouseDocumentBaseSchema = z
   .object({
     warehouse_id: requiredStringId("Debe seleccionar un almacén"),
     document_type: z
@@ -41,26 +41,36 @@ export const warehouseDocumentSchemaCreate = z
     details: z
       .array(warehouseDocumentDetailSchema)
       .min(1, { message: "Debe agregar al menos un detalle" }),
-  })
-  .superRefine((data, ctx) => {
-    if (TRANSFER_TYPES.includes(data.document_type as (typeof TRANSFER_TYPES)[number])) {
-      if (!data.destination_warehouse_id) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "Debe seleccionar un almacén destino",
-          path: ["destination_warehouse_id"],
-        });
-      } else if (data.destination_warehouse_id === data.warehouse_id) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "El almacén destino no puede ser el mismo que el almacén origen",
-          path: ["destination_warehouse_id"],
-        });
-      }
-    }
   });
 
-export const warehouseDocumentSchemaUpdate = warehouseDocumentSchemaCreate.partial();
+// Zod no permite `.partial()` sobre un esquema con refinamientos: las reglas
+// condicionales se aplican por separado a crear y actualizar.
+const validateTransfer = (
+  data: Partial<z.infer<typeof warehouseDocumentBaseSchema>>,
+  ctx: z.RefinementCtx,
+) => {
+  if (TRANSFER_TYPES.includes(data.document_type as (typeof TRANSFER_TYPES)[number])) {
+    if (!data.destination_warehouse_id) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Debe seleccionar un almacén destino",
+        path: ["destination_warehouse_id"],
+      });
+    } else if (data.destination_warehouse_id === data.warehouse_id) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El almacén destino no puede ser el mismo que el almacén origen",
+        path: ["destination_warehouse_id"],
+      });
+    }
+  }
+};
+
+export const warehouseDocumentSchemaCreate = warehouseDocumentBaseSchema.superRefine(validateTransfer);
+
+export const warehouseDocumentSchemaUpdate = warehouseDocumentBaseSchema
+  .partial()
+  .superRefine(validateTransfer);
 
 export type WarehouseDocumentSchema = z.infer<typeof warehouseDocumentSchemaCreate>;
 export type WarehouseDocumentDetailSchema = z.infer<typeof warehouseDocumentDetailSchema>;

@@ -5,7 +5,7 @@ import { format } from "date-fns";
 import { LogIn, LogOut } from "lucide-react";
 import { GeneralModal } from "@/components/GeneralModal";
 import { SearchableSelect } from "@/components/SearchableSelect";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";

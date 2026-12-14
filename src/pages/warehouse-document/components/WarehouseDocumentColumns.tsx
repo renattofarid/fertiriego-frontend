@@ -1,6 +1,6 @@
 import type { WarehouseDocumentResource } from "../lib/warehouse-document.interface";
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import {
   getDocumentTypeLabel,
   getDocumentStatusVariant,

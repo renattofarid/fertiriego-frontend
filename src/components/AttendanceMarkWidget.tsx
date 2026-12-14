@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { Clock3, LogIn, LogOut } from "lucide-react";
-import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
-import { Button } from "./ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/app/popover";
+import { Button } from "@/components/app/button";
 import { Separator } from "./ui/separator";
-import { Badge } from "./ui/badge";
+import { Badge } from "@/components/app/badge";
 import { useAuthStore } from "@/pages/auth/lib/auth.store";
 import { useAttendanceLogs } from "@/pages/hr-attendance/lib/attendance.hook";
 import { storeAttendanceLog } from "@/pages/hr-attendance/lib/attendance.actions";

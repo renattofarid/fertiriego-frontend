@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { SimpleDeleteDialog } from "@/components/SimpleDeleteDialog";
 import { FileText, Download, Trash2, ListChecks } from "lucide-react";
 import { deleteTechnicalSheet } from "../lib/product.actions";

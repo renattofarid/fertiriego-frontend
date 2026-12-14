@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import GeneralSheet from "@/components/GeneralSheet";
 import { GeneralModal } from "@/components/GeneralModal";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/app/button";
+import { Badge } from "@/components/app/badge";
 import { SimpleDeleteDialog, DeleteButton } from "@/components/SimpleDeleteDialog";
 import { ButtonAction } from "@/components/ButtonAction";
 import {

@@ -1,5 +1,5 @@
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { ColumnActions } from "@/components/SelectActions";
 import { DeleteButton } from "@/components/SimpleDeleteDialog";
 import { formatCurrency } from "@/lib/formatCurrency";

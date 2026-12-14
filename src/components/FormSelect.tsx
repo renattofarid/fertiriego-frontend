@@ -10,7 +10,7 @@ import {
   Popover,
   PopoverTrigger,
   PopoverContent,
-} from "@/components/ui/popover";
+} from "@/components/app/popover";
 import {
   Command,
   CommandInput,
@@ -18,7 +18,7 @@ import {
   CommandList,
   CommandItem,
 } from "@/components/ui/command";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
@@ -28,7 +28,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import type { Control } from "react-hook-form";
 import type { Option } from "@/lib/core.interface";

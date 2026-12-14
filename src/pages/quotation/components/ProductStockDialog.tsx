@@ -1,6 +1,6 @@
 import { GeneralModal } from "@/components/GeneralModal";
 import { useWarehouseProducts } from "@/pages/warehouse-product/lib/warehouse-product.hook";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import {
   Empty,
   EmptyDescription,

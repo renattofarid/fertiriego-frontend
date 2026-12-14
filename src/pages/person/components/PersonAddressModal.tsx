@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { GeneralModal } from "@/components/GeneralModal";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Label } from "@/components/ui/label";
 import { Save } from "lucide-react";
 import { updatePerson } from "../lib/person.actions";

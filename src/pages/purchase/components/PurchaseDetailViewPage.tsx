@@ -6,8 +6,8 @@ import { usePurchaseInstallmentStore } from "../lib/purchase-installment.store";
 import FormWrapper from "@/components/FormWrapper";
 import FormSkeleton from "@/components/FormSkeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/app/badge";
+import { Button } from "@/components/app/button";
 import {
   PackageOpen,
   CreditCard,

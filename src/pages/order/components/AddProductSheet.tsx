@@ -1,6 +1,6 @@
 import GeneralSheet from "@/components/GeneralSheet";
 import { calcItemAmounts, roundTo8 } from "@/lib/saleCalculations";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { FormSelect } from "@/components/FormSelect";
 import { FormInput } from "@/components/FormInput";
 import { FormSwitch } from "@/components/FormSwitch";

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { cn } from "@/lib/utils";
 import type { DashboardSuggestion } from "../lib/dashboard.interface";
 import { getUrgencyStyle } from "../lib/dashboard.constants";

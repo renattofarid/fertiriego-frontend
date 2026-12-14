@@ -4,7 +4,7 @@ import { startOfMonth, endOfMonth, subMonths, format } from "date-fns";
 import TitleComponent from "@/components/TitleComponent";
 import { DataTable } from "@/components/DataTable";
 import DataTablePagination from "@/components/DataTablePagination";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { CheckCheck, X } from "lucide-react";
 import { DEFAULT_PER_PAGE } from "@/lib/core.constants";
 import { useOvertimes } from "../lib/overtime.hook";

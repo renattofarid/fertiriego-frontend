@@ -1,6 +1,6 @@
 import { parseLocalDate } from "@/lib/utils";
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { Calendar, Wallet, Eye } from "lucide-react";
 import type { PurchaseInstallmentResource } from "../lib/accounts-payable.interface";
 import { parse } from "date-fns";

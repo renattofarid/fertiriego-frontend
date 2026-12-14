@@ -8,7 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { useTypeUser } from "../../type-users/lib/typeUser.hook";
 import { useOptionsMenus } from "../lib/menu.hook";
 import FormSkeleton from "@/components/FormSkeleton";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Form } from "@/components/ui/form";
 import { errorToast, successToast } from "@/lib/core.function";
 import { usePermissionStore } from "../lib/menu.store";

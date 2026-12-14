@@ -11,7 +11,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Textarea } from "@/components/ui/textarea";
 import { FormInput } from "@/components/FormInput";
 import {
@@ -28,7 +28,7 @@ import type { CategoryResource } from "@/pages/category/lib/category.interface";
 import type { BrandResource } from "@/pages/brand/lib/brand.interface";
 import type { UnitResource } from "@/pages/unit/lib/unit.interface";
 import { useState, useRef } from "react";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { useProductStore } from "../lib/product.store";
 import { successToast, errorToast } from "@/lib/core.function";
 import type { ProductTypeResource } from "@/pages/product-type/lib/product-type.interface";

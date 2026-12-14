@@ -1,5 +1,5 @@
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import type { AttendanceLogResource } from "../lib/attendance.interface";
 
 export const AttendanceColumns: ColumnDef<AttendanceLogResource>[] = [

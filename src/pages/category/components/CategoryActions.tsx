@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import CategoryModal from "./CategoryModal";
 import { Plus } from "lucide-react";
 import { CATEGORY } from "../lib/category.interface";

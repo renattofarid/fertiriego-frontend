@@ -133,7 +133,7 @@ export function TopProductsChart({ data, currencySymbol= "S/" }: TopProductsChar
                   />
                 }
               />
-              <Bar dataKey="quantity" layout="vertical" radius={5} />
+              <Bar dataKey="quantity" radius={5} />
             </BarChart>
           </ChartContainer>
         ) : (

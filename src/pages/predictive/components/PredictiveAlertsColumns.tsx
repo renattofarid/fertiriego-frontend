@@ -2,8 +2,8 @@
 
 import type { ColumnDef } from "@tanstack/react-table";
 import type { PredictiveAlert, UrgencyLevel } from "../lib/predictive.interface";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/app/badge";
+import { Button } from "@/components/app/button";
 import { BarChart2 } from "lucide-react";
 import { ColumnActions } from "@/components/SelectActions";
 

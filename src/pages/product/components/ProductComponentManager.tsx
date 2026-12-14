@@ -5,7 +5,7 @@ import { z } from "zod";
 import { useProductComponents } from "../lib/product-component.hook";
 import { useProductComponentStore } from "../lib/product-component.store";
 import { useProduct } from "../lib/product.hook";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Input } from "@/components/ui/input";
 import {
   Form,

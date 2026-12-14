@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Form } from "@/components/ui/form";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { FormTextArea } from "@/components/FormTextArea";
 import { FormSwitch } from "@/components/FormSwitch";
 import { useUbigeosFrom } from "@/pages/guide/lib/ubigeo.hook";

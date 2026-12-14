@@ -12,7 +12,7 @@ const typePersonSchema = z.enum(["NATURAL", "JURIDICA"], {
 export type TypeDocument = z.infer<typeof typeDocumentSchema>;
 export type TypePerson = z.infer<typeof typePersonSchema>;
 
-export const userCreateSchema = z
+const userBaseSchema = z
   .object({
     username: z
       .string()
@@ -58,49 +58,60 @@ export const userCreateSchema = z
         (val) => /^[0-9]{8,11}$/.test(val),
         "El número de documento debe tener entre 8 y 11 dígitos"
       ),
-  })
-  .superRefine((data, ctx) => {
-    // Validación condicional para business_name
-    if (data.type_person === "JURIDICA") {
-      if (!data.business_name || data.business_name.trim() === "") {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "La razón social es obligatoria para personas jurídicas",
-          path: ["business_name"],
-        });
-      }
-    }
-    if (data.type_person === "NATURAL") {
-      if (!data.names || data.names.trim() === "") {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "El nombre es obligatorio para personas naturales",
-          path: ["names"],
-        });
-      }
-
-      if (!data.father_surname || data.father_surname.trim() === "") {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "El apellido paterno es obligatorio para personas naturales",
-          path: ["father_surname"],
-        });
-      }
-      if (!data.mother_surname || data.mother_surname.trim() === "") {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "El apellido materno es obligatorio para personas naturales",
-          path: ["mother_surname"],
-        });
-      }
-    }
   });
 
-export const userUpdateSchema = userCreateSchema.partial().extend({
-  password: userCreateSchema.shape.password.optional().or(z.literal("")),
-  business_name: userCreateSchema.shape.business_name
-    .optional()
-    .or(z.literal("")),
-});
+// Zod no permite `.partial()` sobre un esquema con refinamientos: las reglas
+// condicionales se aplican por separado a crear y actualizar.
+const validateUser = (
+  data: Partial<z.infer<typeof userBaseSchema>>,
+  ctx: z.RefinementCtx,
+) => {
+  // Validación condicional para business_name
+  if (data.type_person === "JURIDICA") {
+    if (!data.business_name || data.business_name.trim() === "") {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "La razón social es obligatoria para personas jurídicas",
+        path: ["business_name"],
+      });
+    }
+  }
+  if (data.type_person === "NATURAL") {
+    if (!data.names || data.names.trim() === "") {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El nombre es obligatorio para personas naturales",
+        path: ["names"],
+      });
+    }
+
+    if (!data.father_surname || data.father_surname.trim() === "") {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El apellido paterno es obligatorio para personas naturales",
+        path: ["father_surname"],
+      });
+    }
+    if (!data.mother_surname || data.mother_surname.trim() === "") {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El apellido materno es obligatorio para personas naturales",
+        path: ["mother_surname"],
+      });
+    }
+  }
+};
+
+export const userCreateSchema = userBaseSchema.superRefine(validateUser);
+
+export const userUpdateSchema = userBaseSchema
+  .partial()
+  .extend({
+    password: userBaseSchema.shape.password.optional().or(z.literal("")),
+    business_name: userBaseSchema.shape.business_name
+      .optional()
+      .or(z.literal("")),
+  })
+  .superRefine(validateUser);
 
 export type UserSchema = z.infer<typeof userCreateSchema>;

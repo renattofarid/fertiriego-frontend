@@ -6,12 +6,12 @@ import { CalendarIcon, CalendarPlusIcon } from "lucide-react";
 import { es } from "date-fns/locale";
 import type { Control, FieldValues, Path } from "react-hook-form";
 import { useController } from "react-hook-form";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@/components/app/popover";
 import {
   Drawer,
   DrawerContent,

@@ -1,6 +1,6 @@
 import type { ScheduleResource } from "../lib/schedule.interface";
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { ColumnActions } from "@/components/SelectActions";
 import { ButtonAction } from "@/components/ButtonAction";
 import { CalendarClock, Pencil, Percent } from "lucide-react";

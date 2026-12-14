@@ -6,7 +6,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { GUIDE_STATUS_LABELS, type GuideStatus } from "../lib/guide.interface";
 
 interface GuideStatusChangeDialogProps {

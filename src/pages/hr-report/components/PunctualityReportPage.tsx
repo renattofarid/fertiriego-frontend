@@ -12,7 +12,7 @@ import {
   AlarmClockCheck,
 } from "lucide-react";
 import TitleComponent from "@/components/TitleComponent";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { DataTable } from "@/components/DataTable";
 import { ButtonAction } from "@/components/ButtonAction";
 import { ColumnActions } from "@/components/SelectActions";

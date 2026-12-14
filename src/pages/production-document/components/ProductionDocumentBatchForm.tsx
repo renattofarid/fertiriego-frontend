@@ -9,7 +9,7 @@ import type {
   CreateProductionDocumentBatchRequest,
   CreateProductionDocumentBatchItemRequest,
 } from "../lib/production-document.interface";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Form } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -535,7 +535,7 @@ export function ProductionDocumentBatchForm({
       </Form>
 
       <AlertDialog open={showStockDialog} onOpenChange={setShowStockDialog}>
-        <AlertDialogContent className="max-w-lg">
+        <AlertDialogContent className="sm:max-w-lg!">
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center gap-2">
               {stockResults.every((r) => r.sufficient) ? (

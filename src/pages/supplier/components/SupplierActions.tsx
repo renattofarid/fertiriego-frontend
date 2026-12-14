@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Plus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { SUPPLIER } from "../lib/supplier.interface";

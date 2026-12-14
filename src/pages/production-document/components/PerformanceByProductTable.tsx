@@ -1,7 +1,7 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import { DataTable } from "@/components/DataTable";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { Package } from "lucide-react";
 import type { PerformanceByProduct } from "../lib/production-document-performance-report.interface";
 import { formatCurrency, formatPct } from "../lib/performance-report.utils";

@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import TitleComponent from "@/components/TitleComponent";
 import BackButton from "@/components/BackButton";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Form } from "@/components/ui/form";
 import { FormInput } from "@/components/FormInput";
 import { FormSwitch } from "@/components/FormSwitch";

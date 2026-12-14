@@ -7,7 +7,7 @@ import { useProductPrices } from "../lib/product-price.hook";
 import { useProductPriceStore } from "../lib/product-price.store";
 import { useAllBranches } from "@/pages/branch/lib/branch.hook";
 import { useAllProductPriceCategories } from "@/pages/product-price-category/lib/product-price-category.hook";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Input } from "@/components/ui/input";
 import {
   Form,

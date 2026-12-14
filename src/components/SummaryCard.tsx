@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import type { ButtonColor } from "@/components/ui/button";
+import type { ButtonColor } from "@/components/app/button";
 
 const cardColors: Record<ButtonColor, { icon: string }> = {
   primary: { icon: "text-primary dark:text-blue-400" },

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useProductImages } from "../lib/product-image.hook";
 import { useProductImageStore } from "../lib/product-image.store";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SimpleDeleteDialog } from "@/components/SimpleDeleteDialog";

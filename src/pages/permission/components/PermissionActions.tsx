@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import PermissionModal from "./PermissionModal";
 import { Plus } from "lucide-react";
 import { PERMISSION } from "../lib/permission.interface";

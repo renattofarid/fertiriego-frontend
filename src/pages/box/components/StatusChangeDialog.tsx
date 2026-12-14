@@ -7,7 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { DialogDescription } from "@radix-ui/react-dialog";
 
 interface StatusChangeDialogProps {

@@ -1,8 +1,8 @@
 import { parseLocalDate } from "@/lib/utils";
 import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { CheckCircle2, Plus, Wallet } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import type { PurchaseInstallmentResource } from "../../lib/purchase.interface";
 import { usePurchasePaymentStore } from "../../lib/purchase-payment.store";
 import { usePurchaseInstallmentStore } from "../../lib/purchase-installment.store";

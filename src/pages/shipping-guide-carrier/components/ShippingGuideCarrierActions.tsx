@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
 import { Link } from "react-router-dom";
 import ActionsWrapper from "@/components/ActionsWrapper";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { SHIPPING_GUIDE_CARRIER } from "../lib/shipping-guide-carrier.interface";
 
 const { ROUTE_ADD } = SHIPPING_GUIDE_CARRIER;

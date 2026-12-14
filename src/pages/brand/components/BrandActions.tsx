@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import BrandModal from "./BrandModal";
 import { Plus } from "lucide-react";
 import { BRAND } from "../lib/brand.interface";

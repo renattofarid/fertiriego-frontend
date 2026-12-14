@@ -10,7 +10,7 @@ import {
 } from "../lib/production-order.hook";
 import FormWrapper from "@/components/FormWrapper";
 import FormSkeleton from "@/components/FormSkeleton";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { DataTable } from "@/components/DataTable";
 import { GroupFormSection } from "@/components/GroupFormSection";
 import { ConfirmationDialog } from "@/components/ConfirmationDialog";

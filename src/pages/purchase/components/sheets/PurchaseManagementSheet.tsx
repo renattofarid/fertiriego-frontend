@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import GeneralSheet from "@/components/GeneralSheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Plus, PackageOpen, CreditCard, TriangleAlert } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import type { PurchaseResource } from "../../lib/purchase.interface";
 import { usePurchaseDetailStore } from "../../lib/purchase-detail.store";
 import { usePurchaseInstallmentStore } from "../../lib/purchase-installment.store";

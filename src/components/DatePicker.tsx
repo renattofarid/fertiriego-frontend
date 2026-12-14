@@ -5,12 +5,12 @@ import { format, parseISO, isValid } from "date-fns";
 import { CalendarIcon, CalendarPlusIcon, X } from "lucide-react";
 import { es } from "date-fns/locale";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@/components/app/popover";
 import {
   Drawer,
   DrawerContent,
@@ -25,7 +25,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { type Matcher } from "react-day-picker";
 
 function useIsMobile() {
@@ -245,7 +245,7 @@ export default function DatePicker({
               captionLayout={captionLayout}
               onSelect={handleChange}
               disabled={disabledRange}
-              initialFocus
+              autoFocus
             />
           </PopoverContent>
         </Popover>

@@ -1,7 +1,7 @@
 import { GeneralModal } from "@/components/GeneralModal";
 import FormSkeleton from "@/components/FormSkeleton";
 import { SummaryCard } from "@/components/SummaryCard";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { useProductMetrics } from "@/pages/predictive/lib/predictive.hook";
 import type { UrgencyLevel } from "@/pages/predictive/lib/predictive.interface";
 import { Package, TrendingDown, Clock, ShoppingCart, BoxIcon } from "lucide-react";

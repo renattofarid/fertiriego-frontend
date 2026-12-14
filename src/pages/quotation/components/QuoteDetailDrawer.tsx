@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import GeneralSheet from "@/components/GeneralSheet";
 import TraceabilityTimeline from "@/components/TraceabilityTimeline";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { Separator } from "@/components/ui/separator";
 import { formatQuantityWithUnit, getDetailQuantityUnit } from "@/lib/utils";
 import {

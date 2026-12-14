@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import GeneralSheet from "@/components/GeneralSheet";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { Separator } from "@/components/ui/separator";
 import { Form } from "@/components/ui/form";
 import { FormSelect } from "@/components/FormSelect";

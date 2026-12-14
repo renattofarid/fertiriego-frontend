@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { SlidersHorizontal } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/app/button";
+import { Badge } from "@/components/app/badge";
 import { cn } from "@/lib/utils";
 import GeneralSheet from "@/components/GeneralSheet";
 

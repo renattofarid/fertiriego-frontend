@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 import { ArrowLeft, Calculator, Send } from "lucide-react";
 import TitleComponent from "@/components/TitleComponent";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { DataTable } from "@/components/DataTable";
 import { GeneralModal } from "@/components/GeneralModal";

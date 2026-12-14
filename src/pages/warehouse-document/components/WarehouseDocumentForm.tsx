@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { warehouseDocumentSchemaCreate } from "../lib/warehouse-document.schema";
 import type { WarehouseDocumentSchema } from "../lib/warehouse-document.schema";
 import { Form } from "@/components/ui/form";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { FormSelect } from "@/components/FormSelect";
 import { DatePickerFormField } from "@/components/DatePickerFormField";
 import { Textarea } from "@/components/ui/textarea";

@@ -7,7 +7,7 @@ import {
 } from "../lib/production-document.interface";
 import { createProductionDocumentColumns } from "./ProductionDocumentColumns";
 import PageSkeleton from "@/components/PageSkeleton";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { DataTable } from "@/components/DataTable";
 import { Plus } from "lucide-react";
 import type { GetProductionDocumentsParams } from "../lib/production-document.interface";

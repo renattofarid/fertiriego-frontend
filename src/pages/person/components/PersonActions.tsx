@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Plus } from "lucide-react";
 import { PERSON } from "../lib/person.interface";
 export default function PersonActions() {

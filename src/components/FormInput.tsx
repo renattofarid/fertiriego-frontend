@@ -14,7 +14,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import RequiredField from "./RequiredField";
 import { cn } from "@/lib/utils";
 

@@ -1,6 +1,6 @@
 import { GeneralModal } from "@/components/GeneralModal";
 import FormSkeleton from "@/components/FormSkeleton";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { useProductClassifications } from "@/pages/product-tag/lib/classification.hook";
 import type { ClassificationItem } from "@/pages/product-tag/lib/classification.interface";
 

@@ -1,8 +1,8 @@
 import { memo, useState } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import type { UseFormReturn } from "react-hook-form";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/app/button";
+import { Badge } from "@/components/app/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";

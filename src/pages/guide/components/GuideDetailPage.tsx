@@ -18,7 +18,7 @@ import {
   MapPin,
   IdCard,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useGuideById } from "../lib/guide.hook";
 import {

@@ -11,7 +11,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Switch } from "@/components/ui/switch";
 import { scheduleSchemaCreate, type ScheduleSchema } from "../lib/schedule.schema";
 import { Loader } from "lucide-react";

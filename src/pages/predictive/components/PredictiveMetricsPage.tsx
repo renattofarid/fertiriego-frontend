@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import { useProductMetrics } from "../lib/predictive.hook";
 import TitleComponent from "@/components/TitleComponent";
 import { SummaryCard } from "@/components/SummaryCard";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import BackButton from "@/components/BackButton";
 import FormSkeleton from "@/components/FormSkeleton";
 import { PREDICTIVE_META, PREDICTIVE_ROUTE } from "../lib/predictive.interface";

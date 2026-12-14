@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import MenuGroupModal from "./MenuGroupModal";
 import { Plus } from "lucide-react";
 import { MENU_GROUP } from "../lib/menuGroup.interface";

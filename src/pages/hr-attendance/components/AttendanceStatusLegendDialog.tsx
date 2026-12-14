@@ -1,6 +1,6 @@
 import { Info } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/app/button";
+import { Badge } from "@/components/app/badge";
 import {
   Dialog,
   DialogContent,
@@ -68,7 +68,7 @@ export default function AttendanceStatusLegendDialog() {
           <Info className="size-4" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-lg">
+      <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Leyenda de estados de asistencia</DialogTitle>
         </DialogHeader>

@@ -5,7 +5,7 @@ import TitleComponent from "@/components/TitleComponent";
 import { SearchableSelectAsync } from "@/components/SearchableSelectAsync";
 import DatePicker from "@/components/DatePicker";
 import { SummaryCard } from "@/components/SummaryCard";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { useWarehouses } from "@/pages/warehouse/lib/warehouse.hook";
 import { useProduct } from "@/pages/product/lib/product.hook";
 import { useWorkers } from "@/pages/worker/lib/worker.hook";

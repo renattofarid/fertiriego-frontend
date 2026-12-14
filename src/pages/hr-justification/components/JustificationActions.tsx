@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import JustificationModal from "./JustificationModal";
 import { Plus } from "lucide-react";
 import { JUSTIFICATION_META } from "../lib/justification.interface";

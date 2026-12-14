@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { CalendarCheck2, CalendarClock, Settings2 } from "lucide-react";
 import TitleComponent from "@/components/TitleComponent";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { DataTable } from "@/components/DataTable";
 import { SearchableSelect } from "@/components/SearchableSelect";
 import { SummaryCard } from "@/components/SummaryCard";

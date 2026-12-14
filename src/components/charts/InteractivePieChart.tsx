@@ -142,7 +142,6 @@ export function InteractivePieChart({
               nameKey="name"
               innerRadius={60}
               strokeWidth={5}
-              activeIndex={activeIndex}
               onClick={(_, index) => {
                 const clickedItem = data[index];
                 if (clickedItem) {
@@ -150,19 +149,25 @@ export function InteractivePieChart({
                 }
               }}
               className="cursor-pointer"
-              activeShape={({
+              // recharts 3 quitó `activeIndex`: el sector elegido se dibuja en `shape`.
+              shape={({
                 outerRadius = 0,
+                index,
                 ...props
-              }: PieSectorDataItem) => (
-                <g>
-                  <Sector {...props} outerRadius={outerRadius + 10} />
-                  <Sector
-                    {...props}
-                    outerRadius={outerRadius + 25}
-                    innerRadius={outerRadius + 12}
-                  />
-                </g>
-              )}
+              }: PieSectorDataItem & { index?: number }) =>
+                index === activeIndex ? (
+                  <g>
+                    <Sector {...props} outerRadius={outerRadius + 10} />
+                    <Sector
+                      {...props}
+                      outerRadius={outerRadius + 25}
+                      innerRadius={outerRadius + 12}
+                    />
+                  </g>
+                ) : (
+                  <Sector {...props} outerRadius={outerRadius} />
+                )
+              }
             >
               {showCenterLabel && (
                 <Label

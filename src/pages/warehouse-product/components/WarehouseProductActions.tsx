@@ -1,6 +1,6 @@
 "use client";
 
-// import { Button } from "@/components/ui/button";
+// import { Button } from "@/components/app/button";
 // import WarehouseProductModal from "./WarehouseProductModal";
 // import { Plus } from "lucide-react";
 // import { WAREHOUSE_PRODUCT } from "../lib/warehouse-product.interface";

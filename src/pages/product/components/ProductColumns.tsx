@@ -1,6 +1,6 @@
 import type { ProductResource } from "../lib/product.interface";
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { ButtonAction } from "@/components/ButtonAction";
 import { Eye, FileText, Image, Pencil, ShoppingCart } from "lucide-react";
 import { DeleteButton } from "@/components/SimpleDeleteDialog";

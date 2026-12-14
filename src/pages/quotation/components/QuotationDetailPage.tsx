@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import {
   Table,
   TableBody,

@@ -3,7 +3,7 @@ import {
   useProductSalesHistory,
   useProductPurchaseHistory,
 } from "../lib/quotation.hook";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import {
   Empty,
   EmptyDescription,
@@ -26,7 +26,7 @@ import type {
   ProductPurchaseHistoryItem,
 } from "../lib/quotation.interface";
 import { useMemo, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 
 
 interface ProductHistoryDialogProps {

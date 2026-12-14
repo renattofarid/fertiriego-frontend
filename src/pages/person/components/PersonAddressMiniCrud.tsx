@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/app/button";
+import { Badge } from "@/components/app/badge";
 import { Plus, Trash2 } from "lucide-react";
 import { useUbigeosFrom } from "@/pages/guide/lib/ubigeo.hook";
 import { GeneralModal } from "@/components/GeneralModal";

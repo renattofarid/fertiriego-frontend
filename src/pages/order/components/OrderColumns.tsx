@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { Eye, Pencil, BanknoteArrowUp } from "lucide-react";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { OrderResource } from "../lib/order.interface";

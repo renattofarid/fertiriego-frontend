@@ -7,7 +7,7 @@ import TitleFormComponent from "@/components/TitleFormComponent";
 import FormWrapper from "@/components/FormWrapper";
 import { PRODUCTION_DOCUMENT } from "../lib/production-document.interface";
 import { productionDocumentSchema } from "../lib/production-document.schema";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import {
   Form,
   FormField,
@@ -752,7 +752,7 @@ export function ProductionDocumentForm({
       </Form>
 
       <AlertDialog open={showStockDialog} onOpenChange={setShowStockDialog}>
-        <AlertDialogContent className="max-w-lg">
+        <AlertDialogContent className="sm:max-w-lg!">
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center gap-2">
               {stockResults.every((r) => r.sufficient) ? (

@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Button, type ButtonProps } from "@/components/ui/button";
+import { Button, type ButtonProps } from "@/components/app/button";
 
 interface ButtonActionProps extends Omit<
   ButtonProps,

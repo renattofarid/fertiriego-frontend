@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import BranchModal from "./BranchModal";
 import { Plus } from "lucide-react";
 import { BRANCH } from "../lib/branch.interface";

@@ -1,6 +1,6 @@
 import type { CategoryResource } from "../lib/category.interface";
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { ColumnActions } from "@/components/SelectActions";
 import { Pencil } from "lucide-react";
 import { ButtonAction } from "@/components/ButtonAction";

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import TitleComponent from "@/components/TitleComponent";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { DataTable } from "@/components/DataTable";
 import { usePredictiveAlerts } from "../lib/predictive.hook";
 import { useAllWarehouses } from "@/pages/warehouse/lib/warehouse.hook";

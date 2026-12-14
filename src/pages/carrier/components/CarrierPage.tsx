@@ -107,7 +107,7 @@ export default function CarrierPage() {
         open={!!roleAssignmentPerson}
         onOpenChange={(open) => !open && handleCloseRoleAssignment()}
       >
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-6xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Asignación de Roles - {MODEL.name}</DialogTitle>
           </DialogHeader>

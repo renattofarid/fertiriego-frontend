@@ -4,8 +4,8 @@ import { usePurchaseShippingGuideStore } from "../lib/purchase-shipping-guide.st
 import FormWrapper from "@/components/FormWrapper";
 import FormSkeleton from "@/components/FormSkeleton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/app/badge";
+import { Button } from "@/components/app/button";
 import { Pencil, Link as LinkIcon } from "lucide-react";
 import {
   Table,

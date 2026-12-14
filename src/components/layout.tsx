@@ -9,7 +9,9 @@ interface Props {
 
 export default function LayoutComponent({ children }: Props) {
   return (
-    <SidebarProvider>
+    <SidebarProvider
+      style={{ "--sidebar-width": "18rem" } as React.CSSProperties}
+    >
       <AuthInitializer />
       <AppSidebar />
       <SidebarInset className="overflow-auto">

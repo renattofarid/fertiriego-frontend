@@ -1,5 +1,5 @@
 import GeneralSheet from "@/components/GeneralSheet";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { Separator } from "@/components/ui/separator";
 import {
   FileText,

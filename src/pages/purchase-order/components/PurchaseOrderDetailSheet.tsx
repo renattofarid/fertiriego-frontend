@@ -1,5 +1,5 @@
 import GeneralSheet from "@/components/GeneralSheet";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   FileText,

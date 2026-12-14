@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, type ButtonSize } from "@/components/ui/button";
+import { Button, type ButtonSize } from "@/components/app/button";
 import {
   Tooltip,
   TooltipTrigger,

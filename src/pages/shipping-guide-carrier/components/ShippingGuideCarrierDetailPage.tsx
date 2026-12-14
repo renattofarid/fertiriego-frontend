@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { Calendar, Truck, Package, FileCheck } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import FormWrapper from "@/components/FormWrapper";
 import FormSkeleton from "@/components/FormSkeleton";
 import { DataTable } from "@/components/DataTable";

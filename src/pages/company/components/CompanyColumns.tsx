@@ -1,6 +1,6 @@
 import type { CompanyResource } from "../lib/company.interface";
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { ButtonAction } from "@/components/ButtonAction";
 import { Pencil } from "lucide-react";
 import { DeleteButton } from "@/components/SimpleDeleteDialog";

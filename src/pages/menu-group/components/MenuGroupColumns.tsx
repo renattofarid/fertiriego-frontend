@@ -1,6 +1,6 @@
 import type { MenuGroupResource } from "../lib/menuGroup.interface";
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import * as LucideReact from "lucide-react";
 import { ColumnActions } from "@/components/SelectActions";
 import { ButtonAction } from "@/components/ButtonAction";

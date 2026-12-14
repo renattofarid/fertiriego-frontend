@@ -2,8 +2,8 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { CreditNoteResource } from "../lib/credit-note.interface";
 import { parse } from "date-fns";
 import { Pencil, FileCode2, FileArchive } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/app/badge";
+import { Button } from "@/components/app/button";
 import {
   Tooltip,
   TooltipContent,

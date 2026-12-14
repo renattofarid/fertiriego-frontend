@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { Pencil, Eye, Link as LinkIcon } from "lucide-react";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { PurchaseShippingGuideResource } from "../lib/purchase-shipping-guide.interface";

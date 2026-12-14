@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { GeneralModal } from "@/components/GeneralModal";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Form } from "@/components/ui/form";
 import { FormSelectAsync } from "@/components/FormSelectAsync";
 import { FormInput } from "@/components/FormInput";

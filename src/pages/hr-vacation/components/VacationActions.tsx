@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Plus, CalendarCog } from "lucide-react";
 import VacationModal from "./VacationModal";
 import { VACATION_CONTROL_ROUTE, VACATION_META } from "../lib/vacation.interface";

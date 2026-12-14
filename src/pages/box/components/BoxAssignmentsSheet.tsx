@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Plus, Loader2, Trash2 } from "lucide-react";
 import {
   getUserBoxAssignmentsByBoxId,
   deleteUserBoxAssignment,
 } from "@/pages/userboxassignment/lib/userboxassignment.actions";
 import type { UserBoxAssignmentResource } from "@/pages/userboxassignment/lib/userboxassignment.interface";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import UserBoxAssignmentModal from "@/pages/userboxassignment/components/UserBoxAssignmentModal";
 import {
   successToast,

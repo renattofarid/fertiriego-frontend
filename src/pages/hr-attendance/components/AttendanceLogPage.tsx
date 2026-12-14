@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { startOfMonth, endOfMonth, format } from "date-fns";
 import { Plus, RefreshCw } from "lucide-react";
 import TitleComponent from "@/components/TitleComponent";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { DataTable } from "@/components/DataTable";
 import DataTablePagination from "@/components/DataTablePagination";
 import { DEFAULT_PER_PAGE } from "@/lib/core.constants";

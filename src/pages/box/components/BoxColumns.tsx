@@ -1,7 +1,7 @@
 import { ColumnActions } from "@/components/SelectActions";
 import type { BoxResource } from "../lib/box.interface";
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { Switch } from "@/components/ui/switch";
 import { ButtonAction } from "@/components/ButtonAction";
 import { ListOrdered, Pencil, UserPlus } from "lucide-react";

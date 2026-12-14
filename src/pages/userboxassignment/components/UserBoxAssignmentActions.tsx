@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import UserBoxAssignmentModal from "./UserBoxAssignmentModal";
 import { Plus } from "lucide-react";
 import { USERBOXASSIGNMENT } from "../lib/userboxassignment.interface";

@@ -97,6 +97,7 @@ export default function DataTablePagination({
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious
+            text="Anterior"
             href="#"
             onClick={(e) => {
               e.preventDefault();
@@ -164,6 +165,7 @@ export default function DataTablePagination({
 
         <PaginationItem>
           <PaginationNext
+            text="Siguiente"
             href="#"
             onClick={(e) => {
               e.preventDefault();

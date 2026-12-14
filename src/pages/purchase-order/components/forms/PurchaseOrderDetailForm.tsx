@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { truncDecimal, formatDecimalTrunc } from "@/lib/utils";
 import { useForm } from "react-hook-form";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Input } from "@/components/ui/input";
 import {
   Form,

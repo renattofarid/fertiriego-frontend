@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { startOfMonth, endOfMonth, subMonths, format } from "date-fns";
 import { ArrowLeft, Calculator } from "lucide-react";
 import TitleComponent from "@/components/TitleComponent";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { DataTable } from "@/components/DataTable";
 import DataTablePagination from "@/components/DataTablePagination";
 import { DateRangePickerFilter } from "@/components/DateRangePickerFilter";

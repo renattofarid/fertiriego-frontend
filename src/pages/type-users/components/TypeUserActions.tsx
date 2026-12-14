@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import TypeUserModal from "./TypeUserModal";
 import { Plus } from "lucide-react";
 import { TYPE_USER } from "../lib/typeUser.interface";

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Plus } from "lucide-react";
 import VehicleModal from "./VehicleModal";
 import { VEHICLE } from "../lib/vehicle.interface";

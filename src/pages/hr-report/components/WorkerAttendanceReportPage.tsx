@@ -13,8 +13,8 @@ import {
   Percent,
 } from "lucide-react";
 import TitleComponent from "@/components/TitleComponent";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/app/button";
+import { Badge } from "@/components/app/badge";
 import { DataTable } from "@/components/DataTable";
 import { DateRangePickerFilter } from "@/components/DateRangePickerFilter";
 import { SummaryCard } from "@/components/SummaryCard";

@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { GeneralModal } from "@/components/GeneralModal";
 import { FormSelectAsync } from "@/components/FormSelectAsync";
 import { Form } from "@/components/ui/form";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Link2 } from "lucide-react";
 import { useOrder } from "@/pages/order/lib/order.hook";
 import type { OrderResource } from "@/pages/order/lib/order.interface";

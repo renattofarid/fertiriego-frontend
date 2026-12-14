@@ -1,6 +1,6 @@
 import type { BoxMovementResource } from "../lib/box-movement.interface";
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { Eye } from "lucide-react";
 import { formatCurrency } from "@/lib/formatCurrency";
 import { ButtonAction } from "@/components/ButtonAction";

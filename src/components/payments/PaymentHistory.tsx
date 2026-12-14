@@ -11,7 +11,7 @@ import {
   Trash2,
   Wallet,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SimpleDeleteDialog } from "@/components/SimpleDeleteDialog";
 import { cn, parseLocalDate } from "@/lib/utils";

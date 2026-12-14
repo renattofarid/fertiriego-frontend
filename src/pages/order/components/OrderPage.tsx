@@ -10,7 +10,7 @@ import { ORDER, type OrderResource } from "../lib/order.interface";
 import { SimpleDeleteDialog } from "@/components/SimpleDeleteDialog";
 import TitleComponent from "@/components/TitleComponent";
 import PageWrapper from "@/components/PageWrapper";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import ExportButtons from "@/components/ExportButtons";

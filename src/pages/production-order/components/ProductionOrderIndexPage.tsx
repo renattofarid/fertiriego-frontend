@@ -14,7 +14,7 @@ import type { GetProductionOrdersParams } from "../lib/production-order.interfac
 import { createProductionOrderColumns } from "./ProductionOrderColumns";
 import PageWrapper from "@/components/PageWrapper";
 import PageSkeleton from "@/components/PageSkeleton";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { DataTable } from "@/components/DataTable";
 import { SummaryCard } from "@/components/SummaryCard";
 import {

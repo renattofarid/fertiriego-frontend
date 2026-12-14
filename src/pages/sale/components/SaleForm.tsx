@@ -8,7 +8,7 @@ import {
   FormControl,
   FormMessage,
 } from "@/components/ui/form";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
   saleSchemaCreate,
@@ -56,7 +56,7 @@ import {
   calcItemAmounts,
   roundTo2,
 } from "@/lib/saleCalculations";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import {
   Table,
   TableBody,

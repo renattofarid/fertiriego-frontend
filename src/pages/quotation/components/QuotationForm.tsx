@@ -13,7 +13,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { calcItemAmounts, roundTo4, roundTo8 } from "@/lib/saleCalculations";
 import { formatQuantityWithUnit, getDetailQuantityUnit } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
   FileText,
@@ -23,7 +23,7 @@ import {
   RefreshCw,
   Trash2,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/app/badge";
 import { FormSelect } from "@/components/FormSelect";
 import { DatePickerFormField } from "@/components/DatePickerFormField";
 import type { PersonResource } from "@/pages/person/lib/person.interface";

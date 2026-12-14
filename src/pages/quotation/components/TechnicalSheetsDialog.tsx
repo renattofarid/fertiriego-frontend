@@ -4,7 +4,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/app/button";
 import { FileText, Download } from "lucide-react";
 import {
   Empty,
@@ -38,7 +38,7 @@ export function TechnicalSheetsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-2xl! max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Fichas Técnicas - {productName}</DialogTitle>
         </DialogHeader>
