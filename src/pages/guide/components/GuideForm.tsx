@@ -265,11 +265,11 @@ export const GuideForm = ({
           }
         } catch (error) {
           const data = isAxiosError(error) ? error.response?.data : undefined;
-          errorToast(
-            data?.errors?.order_id?.[0] ??
-              data?.message ??
-              "No se pudo cargar el pedido",
-          );
+          // "message" suele ser genérico: el motivo real viene en "errors"
+          const reasons = Object.values(data?.errors ?? {})
+            .flat()
+            .join(" ");
+          errorToast(reasons || data?.message || "No se pudo cargar el pedido");
           setHasNoPendingDetails(false);
           // Que no queden los productos del pedido elegido antes
           if (mode === "create") setDetails([]);

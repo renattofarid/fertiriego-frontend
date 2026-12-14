@@ -6,7 +6,11 @@ import OrderTable from "./OrderTable";
 import { getOrderColumns } from "./OrderColumns";
 import { useOrderStore } from "../lib/order.store";
 import { useNavigate } from "react-router-dom";
-import { ORDER, type OrderResource } from "../lib/order.interface";
+import {
+  ORDER,
+  ORDER_STATUS_OPTIONS,
+  type OrderResource,
+} from "../lib/order.interface";
 import { SimpleDeleteDialog } from "@/components/SimpleDeleteDialog";
 import TitleComponent from "@/components/TitleComponent";
 import PageWrapper from "@/components/PageWrapper";
@@ -19,6 +23,7 @@ import DataTablePagination from "@/components/DataTablePagination";
 import { useSidebar } from "@/components/ui/sidebar";
 import { api } from "@/lib/config";
 import { SearchableSelectAsync } from "@/components/SearchableSelectAsync";
+import { SearchableSelect } from "@/components/SearchableSelect";
 import { useClients } from "@/pages/client/lib/client.hook";
 import type { PersonResource } from "@/pages/person/lib/person.interface";
 import type { Option } from "@/lib/core.interface";
@@ -42,6 +47,7 @@ export default function OrderPage() {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [customerId, setCustomerId] = useState("");
+  const [status, setStatus] = useState("");
   const [dateRange, setDateRange] = useState<DateRange>({});
   const [page, setPage] = useState(1);
   const [per_page, setPerPage] = useState(DEFAULT_PER_PAGE);
@@ -60,12 +66,13 @@ export default function OrderPage() {
     search,
     per_page,
     customer_id: customerId ? Number(customerId) : undefined,
+    status: status || undefined,
     ...dateParams,
   });
 
   useEffect(() => {
     setPage(1);
-  }, [search, per_page, customerId, dateRange]);
+  }, [search, per_page, customerId, status, dateRange]);
 
   const { removeOrder } = useOrderStore();
 
@@ -104,13 +111,14 @@ export default function OrderPage() {
     }
   };
 
-  // El Excel debe respetar los mismos filtros que la vista (buscador, cliente y fechas).
+  // El Excel debe respetar los mismos filtros que la vista (buscador, cliente, estado y fechas).
   const handleExcelDownload = async () => {
     const term = search.trim();
     const response = await api.get("/order/export", {
       params: {
         search: term || undefined,
         customer_id: customerId ? Number(customerId) : undefined,
+        status: status || undefined,
         ...dateParams,
       },
       responseType: "blob",
@@ -170,6 +178,14 @@ export default function OrderPage() {
               placeholder="Filtrar por cliente"
               useQueryHook={useClients}
               mapOptionFn={mapClientOption}
+            />
+          </div>
+          <div className="w-full sm:w-48">
+            <SearchableSelect
+              options={ORDER_STATUS_OPTIONS}
+              value={status}
+              onChange={setStatus}
+              placeholder="Filtrar por estado"
             />
           </div>
           <DateRangePickerFilter

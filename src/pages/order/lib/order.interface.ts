@@ -2,6 +2,13 @@
 // ORDER - Interfaces, Types & Routes
 // ============================================
 
+// Valores tal como los envía el backend
+export const ORDER_STATUS_OPTIONS = [
+  { value: "PENDIENTE", label: "Pendiente" },
+  { value: "PROCESADA", label: "Procesada" },
+  { value: "CANCELADA", label: "Cancelada" },
+];
+
 // ===== API RESOURCES =====
 
 export interface OrderDetailResource {
