@@ -11,7 +11,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/app/popover";
+} from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
 interface DateRangePickerFilterProps {

@@ -15,7 +15,7 @@ Usa tokens semánticos, no valores fijos.
 | `destructive` | Borrar y errores |
 | `border`, `input`, `ring` | Bordes y foco |
 | `sidebar-*` | Menú lateral: claro en tema claro, oscuro en tema oscuro |
-| `chart-1` … `chart-5` | Gráficos (valores del preset) |
+| `chart-1` … `chart-5` | Gráficos (escala de verdes; el preset los trae grises: restáuralos si vuelves a aplicarlo) |
 
 ### Modo oscuro
 
@@ -48,6 +48,8 @@ Poppins (`@fontsource/poppins`, pesos 100–900, importados en `main.tsx`) como 
 - Breakpoint extra `3xl` = 1920px.
 - `DataTable` oculta la tabla en móvil y muestra tarjetas (`mobileCardRender`).
 - `GeneralModal` y `GeneralSheet` se vuelven drawer en pantallas chicas.
+
+**Menús sólidos, sin translúcido.** `components.json` usa `menuColor: "default"`. El preset trae `default-translucent`; si vuelves a aplicarlo, regrésalo a `default`.
 
 ## Botones (`app/button`)
 

@@ -10,7 +10,7 @@ import {
   Popover,
   PopoverTrigger,
   PopoverContent,
-} from "@/components/app/popover";
+} from "@/components/ui/popover";
 import {
   Command,
   CommandInput,

@@ -12,10 +12,9 @@ Componentes compartidos. Antes de crear uno nuevo, busca aquí. Las props comple
 |---|---|
 | `@/components/app/button` | `color`, `tooltip`, variantes `neutral` y `tertiary` |
 | `@/components/app/badge` | colores (`green`, `blue-outline`, …), `size`, `tooltip`, `muted` |
-| `@/components/app/popover` | `PopoverContent` translúcido, como los menús del preset |
 | `@/components/app/sonner` | `Toaster` con posición, colores e íconos |
 
-`Button`, `Badge` y `Popover` se importan siempre desde `components/app`. Para personalizar otro primitivo, crea su extensión ahí en lugar de editar `ui/`. Así `shadcn apply` no borra nada propio.
+`Button` y `Badge` se importan siempre desde `components/app`. Para personalizar otro primitivo, crea su extensión ahí en lugar de editar `ui/`. Así `shadcn apply` no borra nada propio.
 
 `lib/utils.ts` y `hooks/use-mobile.ts` también los sobrescribe `shadcn apply`: tienen funciones propias (`parseLocalDate`, `useIsTablet`, …), así que restáuralos desde git después de aplicar.
 

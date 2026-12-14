@@ -6,14 +6,11 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuPortal,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -26,7 +23,7 @@ import { useAuthStore } from "@/pages/auth/lib/auth.store";
 import type { User } from "@/pages/auth/lib/auth.interface";
 
 export function NavUser({ user }: { user: User }) {
-  const { setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const { clearAuth } = useAuthStore();
 
   const handleLogout = () => {
@@ -85,30 +82,24 @@ export function NavUser({ user }: { user: User }) {
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger>
-                  <SunMoon className="size-4 mr-2 text-gray-500" />
-                  Seleccionar Tema
-                </DropdownMenuSubTrigger>
-                <DropdownMenuPortal>
-                  <DropdownMenuSubContent>
-                    <DropdownMenuItem onClick={() => setTheme("light")}>
-                      <Sun />
-                      Claro
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => setTheme("dark")}>
-                      <Moon />
-                      Oscuro
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => setTheme("system")}>
-                      <SunMoon />
-                      Sistema
-                    </DropdownMenuItem>
-                  </DropdownMenuSubContent>
-                </DropdownMenuPortal>
-              </DropdownMenuSub>
-            </DropdownMenuGroup>
+            <DropdownMenuRadioGroup
+              value={theme}
+              onValueChange={(value) => setTheme(value as typeof theme)}
+            >
+              <DropdownMenuLabel>Tema</DropdownMenuLabel>
+              <DropdownMenuRadioItem value="light">
+                <Sun />
+                Claro
+              </DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="dark">
+                <Moon />
+                Oscuro
+              </DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="system">
+                <SunMoon />
+                Sistema
+              </DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout}>
               <LogOut />

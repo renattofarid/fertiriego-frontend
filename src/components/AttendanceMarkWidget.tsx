@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { Clock3, LogIn, LogOut } from "lucide-react";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/app/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/app/button";
 import { Separator } from "./ui/separator";
 import { Badge } from "@/components/app/badge";

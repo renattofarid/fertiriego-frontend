@@ -1,6 +1,6 @@
 import { Bell } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/app/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/app/button";
 import { Badge } from "@/components/app/badge";
 import { ScrollArea } from "./ui/scroll-area";
