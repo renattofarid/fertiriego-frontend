@@ -27,6 +27,7 @@ import type { PurchaseResource } from "@/pages/purchase/lib/purchase.interface";
 import type { WarehouseDocumentResource } from "@/pages/warehouse-document/lib/warehouse-document.interface";
 import type { OrderResource } from "@/pages/order/lib/order.interface";
 import { format } from "date-fns";
+import { isAxiosError } from "axios";
 import { SearchableSelect } from "@/components/SearchableSelect";
 import { DataTable } from "@/components/DataTable";
 import { getPendingOrderDetails } from "@/pages/order/lib/order.actions";
@@ -263,8 +264,15 @@ export const GuideForm = ({
             }
           }
         } catch (error) {
-          console.error("Error loading order pending details:", error);
+          const data = isAxiosError(error) ? error.response?.data : undefined;
+          errorToast(
+            data?.errors?.order_id?.[0] ??
+              data?.message ??
+              "No se pudo cargar el pedido",
+          );
           setHasNoPendingDetails(false);
+          // Que no queden los productos del pedido elegido antes
+          if (mode === "create") setDetails([]);
         } finally {
           setLoadingOrder(false);
         }
