@@ -858,7 +858,7 @@ export const GuideForm = ({
           {transportModality === "PRIVADO" && (
             <>
               <div className="flex gap-2 items-end">
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <FormSelectAsync
                     control={form.control}
                     name="driver_id"
@@ -1020,21 +1020,18 @@ export const GuideForm = ({
           <Separator className="col-span-full" />
 
           {transportModality === "PRIVADO" && (
-            <div className="flex gap-2 items-end">
-              <div className="flex-1">
-                <FormSelectAsync
-                  control={form.control}
-                  name="secondary_vehicle_id"
-                  label="Vehículo Secundario (Opcional)"
-                  placeholder="Seleccione un vehículo secundario"
-                  useQueryHook={useVehicles}
-                  mapOptionFn={(vehicle) => ({
-                    value: vehicle.id.toString(),
-                    label: vehicle.plate,
-                    description: `${vehicle.brand} ${vehicle.model}`,
-                  })}
-                />
-              </div>
+            <FormSelectAsync
+              control={form.control}
+              name="secondary_vehicle_id"
+              label="Vehículo Secundario (Opcional)"
+              placeholder="Seleccione un vehículo secundario"
+              useQueryHook={useVehicles}
+              mapOptionFn={(vehicle) => ({
+                value: vehicle.id.toString(),
+                label: vehicle.plate,
+                description: `${vehicle.brand} ${vehicle.model}`,
+              })}
+            >
               <Button
                 type="button"
                 variant="outline"
@@ -1045,25 +1042,22 @@ export const GuideForm = ({
               >
                 <Plus className="h-4 w-4" />
               </Button>
-            </div>
+            </FormSelectAsync>
           )}
 
-          <div className="flex gap-2 items-end">
-            <div className="flex-1">
-              <FormSelectAsync
-                control={form.control}
-                name="dispatcher_id"
-                label="Despachador (Opcional)"
-                placeholder="Seleccione un despachador"
-                useQueryHook={useSuppliers}
-                mapOptionFn={(supplier) => ({
-                  value: supplier.id.toString(),
-                  label:
-                    supplier.business_name ||
-                    `${supplier.names} ${supplier.father_surname} ${supplier.mother_surname}`.trim(),
-                })}
-              />
-            </div>
+          <FormSelectAsync
+            control={form.control}
+            name="dispatcher_id"
+            label="Despachador (Opcional)"
+            placeholder="Seleccione un despachador"
+            useQueryHook={useSuppliers}
+            mapOptionFn={(supplier) => ({
+              value: supplier.id.toString(),
+              label:
+                supplier.business_name ||
+                `${supplier.names} ${supplier.father_surname} ${supplier.mother_surname}`.trim(),
+            })}
+          >
             <Button
               type="button"
               variant="outline"
@@ -1074,7 +1068,7 @@ export const GuideForm = ({
             >
               <Plus className="h-4 w-4" />
             </Button>
-          </div>
+          </FormSelectAsync>
         </GroupFormSection>
 
         {/* Detalles de Productos */}

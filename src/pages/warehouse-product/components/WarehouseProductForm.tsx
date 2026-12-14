@@ -99,7 +99,7 @@ export const WarehouseProductForm = ({
 
           <div className="col-span-full">
             <div className="flex gap-2 items-end">
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <FormSelectAsync
                   name="product_id"
                   label="Producto"

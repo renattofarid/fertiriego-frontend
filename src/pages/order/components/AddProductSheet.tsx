@@ -280,7 +280,7 @@ export const AddProductSheet = ({
     >
       <div className="flex flex-col gap-4 px-4">
         <div className="flex gap-2 items-end">
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <FormSelectAsync
               control={form.control}
               name="product_id"

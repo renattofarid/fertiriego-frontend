@@ -319,7 +319,7 @@ export function FormSelectAsync({
                       role="combobox"
                       disabled={disabled}
                       className={cn(
-                        "w-full justify-between flex truncate min-w-0",
+                        "w-full shrink justify-between flex truncate min-w-0",
                         !field.value && "text-muted-foreground",
                         field.value && "bg-muted",
                         className,

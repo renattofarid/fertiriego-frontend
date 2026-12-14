@@ -476,7 +476,7 @@ export function ProductPriceManager({
 
               {fields.map((field, index) => (
                 <div key={field.id} className="flex gap-2 items-end">
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <FormSelect
                       control={form.control}
                       name={`additionalCurrencies.${index}.currency`}

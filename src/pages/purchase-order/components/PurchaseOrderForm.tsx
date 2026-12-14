@@ -357,7 +357,7 @@ export const PurchaseOrderForm = ({
               cols={{ sm: 1, md: 2 }}
             >
               <div className="flex gap-2 items-end">
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <FormSelectAsync
                     control={form.control}
                     name="supplier_id"
@@ -388,7 +388,7 @@ export const PurchaseOrderForm = ({
               </div>
 
               <div className="flex gap-2 items-end">
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <FormSelect
                     control={form.control}
                     name="warehouse_id"
