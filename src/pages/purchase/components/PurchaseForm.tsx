@@ -70,7 +70,7 @@ const distributeAmount =(total: number, count: number): number[] => {
   if (count <= 0) return [];
   const base = Math.floor((total / count) * 100) / 100;
   const amounts = Array<number>(count).fill(base);
-  amounts[count - 1] = round6(total - base * (count - 1));
+  amounts[count - 1] = Math.round((total - base * (count - 1)) * 100) / 100;
   return amounts;
 };
 import { formatNumber } from "@/lib/formatCurrency";
@@ -860,26 +860,31 @@ export const PurchaseForm = ({
     );
   };
 
-  // Al cambiar el monto de una letra, el resto se reparte entre las demás
+  // Al cambiar el monto de una letra, solo se reparte el saldo entre las
+  // letras siguientes: las anteriores conservan lo que el usuario ya fijó.
   const handleLetterAmount = (index: number, value: string) => {
     const total = calculateDetailsTotal();
     const parsed = parseFloat(value);
-    if (isNaN(parsed) || installments.length === 1) {
+    const following = installments.length - index - 1;
+    if (isNaN(parsed) || following === 0) {
       handleLetterField(index, { amount: value });
       return;
     }
-    const amount = Math.min(Math.max(parsed, 0), total);
+    const before = installments
+      .slice(0, index)
+      .reduce((acc, inst) => acc + (parseFloat(inst.amount) || 0), 0);
+    const amount = Math.min(Math.max(parsed, 0), Math.max(total - before, 0));
     const others = distributeAmount(
-      round6(total - amount),
-      installments.length - 1,
+      round6(total - before - amount),
+      following,
     );
-    let k = 0;
     applyLetters(
-      installments.map((inst, i) =>
-        i === index
-          ? { ...inst, amount: parsed === amount ? value : String(amount) }
-          : { ...inst, amount: String(others[k++]) },
-      ),
+      installments.map((inst, i) => {
+        if (i < index) return inst;
+        if (i === index)
+          return { ...inst, amount: parsed === amount ? value : String(amount) };
+        return { ...inst, amount: String(others[i - index - 1]) };
+      }),
     );
   };
 
