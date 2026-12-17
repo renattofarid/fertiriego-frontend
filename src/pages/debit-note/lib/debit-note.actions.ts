@@ -40,10 +40,24 @@ export const getDebitNoteById = async (
   return response.data;
 };
 
+// La nota de débito se envía con un único detalle libre (sin venta/producto).
+const toPayload = (data: DebitNoteSchema) => ({
+  sale_id: Number(data.sale_id),
+  issue_date: data.issue_date,
+  debit_note_motive_id: Number(data.debit_note_motive_id),
+  details: data.details.map((detail) => ({
+    sale_detail_id: null,
+    product_id: null,
+    concept: detail.concept,
+    quantity: detail.quantity,
+    unit_price: detail.unit_price,
+  })),
+});
+
 export const createDebitNote = async (
   data: DebitNoteSchema
 ): Promise<DebitNoteResourceById> => {
-  const response = await api.post("/debit-notes", data);
+  const response = await api.post("/debit-notes", toPayload(data));
   return response.data;
 };
 
@@ -51,7 +65,7 @@ export const updateDebitNote = async (
   id: number,
   data: DebitNoteSchema
 ): Promise<DebitNoteResourceById> => {
-  const response = await api.put(`/debit-notes/${id}`, data);
+  const response = await api.put(`/debit-notes/${id}`, toPayload(data));
   return response.data;
 };
 

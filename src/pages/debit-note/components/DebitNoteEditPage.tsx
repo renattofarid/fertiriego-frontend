@@ -34,16 +34,13 @@ export default function DebitNoteEditPage() {
     sale_id: data?.sale_id.toString() || "",
     issue_date: data?.issue_date || new Date().toISOString().split("T")[0],
     debit_note_motive_id: data?.debit_note_motive_id.toString() || "",
-    observations: data?.observations || "",
-    warehouse_id: data?.warehouse_id.toString() || "",
-    details:
-      data?.details?.map((detail) => ({
-        sale_detail_id: detail.sale_detail_id.toString(),
-        product_id: detail.product_id,
-        concept: detail.concept,
-        quantity: Number(detail.quantity),
-        unit_price: Number(detail.unit_price),
-      })) || [],
+    details: [
+      {
+        concept: data?.details?.[0]?.concept ?? "",
+        quantity: Number(data?.details?.[0]?.quantity ?? 1),
+        unit_price: Number(data?.details?.[0]?.unit_price ?? 0),
+      },
+    ],
   });
 
   const handleSubmit = async (data: DebitNoteSchema) => {

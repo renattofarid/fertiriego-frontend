@@ -56,9 +56,7 @@ export default function DebitNoteAddPage() {
             sale_id: "",
             issue_date: "",
             debit_note_motive_id: "",
-            observations: "",
-            warehouse_id: "",
-            details: [],
+            details: [{ concept: "", quantity: 1, unit_price: 0 }],
           }}
           onSubmit={handleSubmit}
           isSubmitting={isSubmitting}

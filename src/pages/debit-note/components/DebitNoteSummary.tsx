@@ -3,15 +3,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/app/badge";
 import { Button } from "@/components/app/button";
 import { Separator } from "@/components/ui/separator";
-import type { WarehouseResource } from "@/pages/warehouse/lib/warehouse.interface";
 import { formatNumber } from "@/lib/formatCurrency";
 import type { UseFormReturn } from "react-hook-form";
 import type { SaleResource } from "@/pages/sale/lib/sale.interface";
 import type { DebitNoteReason } from "../lib/debit-note.interface";
 
 interface DetailRow {
-  sale_detail_id: string;
-  product_id: number;
   concept: string;
   quantity: number;
   unit_price: number;
@@ -22,7 +19,6 @@ interface DebitNoteSummaryProps {
   mode: "create" | "edit";
   isSubmitting: boolean;
   selectedSale?: SaleResource;
-  warehouses: WarehouseResource[];
   debitNoteReasons: DebitNoteReason[];
   details: DetailRow[];
   calculateSubtotal: () => number;
@@ -36,7 +32,6 @@ export function DebitNoteSummary({
   mode,
   isSubmitting,
   selectedSale,
-  warehouses,
   debitNoteReasons,
   details,
   calculateSubtotal,
@@ -44,15 +39,7 @@ export function DebitNoteSummary({
   calculateTotal,
   onCancel,
 }: DebitNoteSummaryProps) {
-  const warehouseWatch = form.watch("warehouse_id");
   const debitNoteMotiveWatch = form.watch("debit_note_motive_id");
-
-  // Obtener el almacén seleccionado
-  const selectedWarehouse = warehouseWatch
-    ? warehouses.find((w) => w.id.toString() === warehouseWatch)
-    : undefined;
-
-  const warehouseName = selectedWarehouse?.name ?? "Sin seleccionar";
 
   // Obtener el motivo de la nota de débito seleccionado
   const selectedMotive = debitNoteMotiveWatch
@@ -118,22 +105,6 @@ export function DebitNoteSummary({
             )}
           </div>
 
-          {/* Información del Almacén */}
-          <div className="space-y-1 p-3 rounded-lg bg-muted/30 border border-muted-foreground/10">
-            <p className="text-xs font-medium text-muted-foreground">Almacén</p>
-            <p className="text-sm font-semibold">{warehouseName}</p>
-            {selectedWarehouse && (
-              <>
-                {selectedWarehouse.address && (
-                  <div className="text-xs text-muted-foreground">
-                    <span className="font-semibold">Ubicación:</span>{" "}
-                    {selectedWarehouse.address}
-                  </div>
-                )}
-              </>
-            )}
-          </div>
-
           {/* Información del Motivo */}
           <div className="space-y-1 p-3 rounded-lg bg-muted/30 border border-muted-foreground/10">
             <p className="text-xs font-medium text-muted-foreground">
@@ -147,19 +118,16 @@ export function DebitNoteSummary({
           {/* Items Summary */}
           <div className="space-y-2">
             <p className="text-xs font-medium text-muted-foreground mb-3">
-              Productos ({details.length})
+              Concepto
             </p>
             <div className="space-y-2 pr-2 max-h-[250px] overflow-y-auto">
               {details.length === 0 ? (
                 <p className="text-xs text-center text-muted-foreground py-4">
-                  No hay productos agregados
+                  Sin concepto
                 </p>
               ) : (
                 details.map((detail, index) => {
-                  const saleDetail = selectedSale?.details?.find(
-                    (d) => d.id.toString() === detail.sale_detail_id
-                  );
-                  const productName = detail.concept || saleDetail?.product?.name || "Producto";
+                  const productName = detail.concept || "Concepto";
                   const total = detail.quantity * detail.unit_price * 1.18;
 
                   return (
@@ -230,9 +198,7 @@ export function DebitNoteSummary({
               className="w-full"
               size="lg"
               disabled={
-                isSubmitting ||
-                !form.formState.isValid ||
-                (mode === "create" && details.length === 0)
+                isSubmitting || !form.formState.isValid
               }
             >
               <FileCheck className="size-4 mr-2" />
