@@ -18,7 +18,7 @@ Frontend de un ERP para Fert & Riego: ventas, compras, inventario, producción, 
 | `npm run build` | `tsc -b` y build de producción |
 | `npm run lint` | ESLint |
 
-No hay tests automatizados.
+No hay tests automatizados: verifica con `npm run build`.
 
 ### Variables de entorno
 
