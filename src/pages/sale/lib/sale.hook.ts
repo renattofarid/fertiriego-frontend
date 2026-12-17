@@ -40,7 +40,8 @@ export const useSaleByIdForSelect = (id: string) => {
     queryFn: () => findSaleById(Number(id)),
     enabled: !!id && Number(id) > 0,
   });
-  return { data, isLoading };
+  // La API responde { data: venta }: el select espera la venta ya desenvuelta.
+  return { data: data?.data, isLoading };
 };
 
 /**
