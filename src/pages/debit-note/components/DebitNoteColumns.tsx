@@ -22,6 +22,7 @@ import ExportButtons from "@/components/ExportButtons";
 import { ColumnActions } from "@/components/SelectActions";
 import { api } from "@/lib/config";
 import { toast } from "sonner";
+import { formatCurrency } from "@/lib/formatCurrency";
 
 const downloadXml = async (endpoint: string, fileName: string) => {
   try {
@@ -66,14 +67,20 @@ export const DebitNoteColumns = ({
       accessorKey: "customer.names",
       header: "Cliente",
       cell: ({ row }) => {
-        return row.original.customer.names;
+        const c = row.original.customer;
+        const person = [c.names, c.father_surname, c.mother_surname]
+          .filter(Boolean)
+          .join(" ");
+        return c.business_name || person || "-";
       },
     },
     {
       accessorKey: "issue_date",
       header: "Fecha de Emisión",
       cell: ({ getValue }) => {
-        const date = new Date(getValue() as string);
+        // "YYYY-MM-DD" sin hora: se arma en local para evitar el desfase por UTC
+        const [y, m, d] = (getValue() as string).slice(0, 10).split("-").map(Number);
+        const date = new Date(y, m - 1, d);
         return date.toLocaleDateString("es-PE", {
           day: "2-digit",
           month: "2-digit",
@@ -84,23 +91,13 @@ export const DebitNoteColumns = ({
     {
       accessorKey: "motive.name",
       header: "Motivo",
-      cell: ({ getValue }) => {
-        const type = getValue() as string;
-        const typeLabels: Record<string, string> = {
-          DEVOLUCION: "Devolución",
-          DESCUENTO: "Descuento",
-          ANULACION: "Anulación",
-          BONIFICACION: "Bonificación",
-        };
-        return typeLabels[type] || type;
-      },
     },
     {
       accessorKey: "total_amount",
       header: "Total",
-      cell: ({ getValue }) => {
-        const amount = Number(getValue());
-        return `S/ ${amount.toFixed(2)}`;
+      cell: ({ row, getValue }) => {
+        const symbol = row.original.currency === "USD" ? "$" : "S/";
+        return formatCurrency(Number(getValue()), { currencySymbol: symbol });
       },
     },
     {
@@ -112,10 +109,12 @@ export const DebitNoteColumns = ({
           <Badge
             variant={
               status === "PROCESADO"
-                ? "default"
+                ? "green"
                 : status === "PENDIENTE"
-                  ? "secondary"
-                  : "destructive"
+                  ? "amber"
+                  : status === "EMITIDA"
+                    ? "blue"
+                    : "gray"
             }
           >
             {status}

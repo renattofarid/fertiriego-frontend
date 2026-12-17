@@ -116,16 +116,16 @@ export interface DebitNoteResponse {
 export interface DebitNoteDetailResource {
   id: number;
   debit_note_id: number;
-  sale_detail_id: number;
-  product_id: number;
+  sale_detail_id: number | null;
+  product_id: number | null;
   concept: string;
   quantity: string;
   unit_price: string;
   subtotal: string;
   tax: string;
   total: string;
-  product: Product;
-  sale_detail: Saledetail;
+  product: Product | null;
+  sale_detail: Saledetail | null;
   created_at: string;
   updated_at: string;
 }
@@ -206,16 +206,16 @@ interface Customer2 {
   type_document: string;
   type_person: string;
   number_document: string;
-  names: string;
-  father_surname?: string;
+  names: string | null;
+  father_surname?: string | null;
   mother_surname?: string;
   gender?: string;
   birth_date?: string;
   phone: string;
   email: string;
   address: string;
-  business_name: string;
-  commercial_name: string;
+  business_name: string | null;
+  commercial_name: string | null;
   user_id?: string;
   created_at: string;
   roles: Role[];
