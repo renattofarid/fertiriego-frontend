@@ -291,6 +291,12 @@ export const PurchaseForm = ({
   // Watch para el tipo de pago
   const selectedPaymentType = form.watch("payment_type");
   const isLetter = selectedPaymentType === "LETRA";
+  // En edición se detecta por el tipo de pago (normalizado) o, si el API no lo
+  // trae igual, porque alguna cuota ya tiene número de letra.
+  const isLetterPurchase =
+    isLetter ||
+    purchase?.payment_type?.trim().toUpperCase().startsWith("LETRA") ||
+    installmentsFromStore.some((i) => !!i.letter_number);
   const showInstallments =
     selectedPaymentType === "CREDITO" || selectedPaymentType === "LETRA";
 
@@ -2006,7 +2012,7 @@ export const PurchaseForm = ({
             {/* Cuotas en modo edit */}
             {mode === "edit" && (
               <GroupFormSection
-                title={purchase?.payment_type === "LETRA" ? "Letras" : "Cuotas"}
+                title={isLetterPurchase ? "Letras" : "Cuotas"}
                 icon={CalendarDays}
                 cols={{ sm: 1 }}
               >
@@ -2014,7 +2020,7 @@ export const PurchaseForm = ({
                   <div className="flex justify-end">
                     <Button onClick={handleAddInstallmentEdit} type="button">
                       <Plus className="h-4 w-4 mr-2" />
-                      {purchase?.payment_type === "LETRA"
+                      {isLetterPurchase
                         ? "Agregar Letra"
                         : "Agregar Cuota"}
                     </Button>
@@ -2024,7 +2030,7 @@ export const PurchaseForm = ({
                     onEdit={handleEditInstallmentEdit}
                     onRefresh={onRefreshInstallments || (() => {})}
                     isCashPayment={purchase?.payment_type === "CONTADO"}
-                    isLetter={purchase?.payment_type === "LETRA"}
+                    isLetter={isLetterPurchase}
                   />
                 </div>
               </GroupFormSection>
@@ -2083,7 +2089,7 @@ export const PurchaseForm = ({
               onClose={handleInstallmentModalClose}
               purchaseId={purchaseId}
               installmentId={editingInstallmentId}
-              isLetter={purchase?.payment_type === "LETRA"}
+              isLetter={isLetterPurchase}
             />
           )}
         </>
