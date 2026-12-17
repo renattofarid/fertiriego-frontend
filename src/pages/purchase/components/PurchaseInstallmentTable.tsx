@@ -23,6 +23,7 @@ interface PurchaseInstallmentTableProps {
   onEdit: (installmentId: number) => void;
   onRefresh: () => void;
   isCashPayment?: boolean;
+  isLetter?: boolean;
   purchaseTotalAmount?: number;
   onSyncInstallment?: (installmentId: number, newAmount: number) => void;
 }
@@ -31,10 +32,13 @@ export function PurchaseInstallmentTable({
   installments,
   onEdit,
   isCashPayment = false,
+  isLetter = false,
   purchaseTotalAmount,
   onSyncInstallment,
 }: PurchaseInstallmentTableProps) {
-  const hasLetters = installments.some((inst) => inst.letter_number);
+  const hasLetters =
+    isLetter || installments.some((inst) => inst.letter_number);
+  const noun = isLetter ? "letras" : "cuotas";
 
   const calculateTotal = () => {
     return installments.reduce((sum, inst) => sum + parseFloat(inst.amount), 0);
@@ -52,9 +56,9 @@ export function PurchaseInstallmentTable({
     return (
       <div className="text-center py-8 text-muted-foreground">
         <Badge variant="outline" className="text-lg p-3">
-          No hay cuotas en esta compra
+          No hay {noun} en esta compra
         </Badge>
-        <p className="text-sm mt-2">Esta compra no tiene cuotas registradas</p>
+        <p className="text-sm mt-2">Esta compra no tiene {noun} registradas</p>
       </div>
     );
   }
@@ -66,7 +70,7 @@ export function PurchaseInstallmentTable({
           <TableRow>
             <TableHead>Correlativo</TableHead>
             {hasLetters && <TableHead>N° Letra</TableHead>}
-            <TableHead className="text-center">Cuota #</TableHead>
+            <TableHead className="text-center">{isLetter ? "Letra #" : "Cuota #"}</TableHead>
             <TableHead className="text-right">Días Venc.</TableHead>
             <TableHead>Fecha Venc.</TableHead>
             <TableHead className="text-right">Monto</TableHead>

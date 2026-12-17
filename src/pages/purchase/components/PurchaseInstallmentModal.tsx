@@ -26,6 +26,7 @@ interface PurchaseInstallmentModalProps {
   onClose: () => void;
   purchaseId: number;
   installmentId?: number | null;
+  isLetter?: boolean;
 }
 
 export function PurchaseInstallmentModal({
@@ -33,6 +34,7 @@ export function PurchaseInstallmentModal({
   onClose,
   purchaseId,
   installmentId,
+  isLetter = false,
 }: PurchaseInstallmentModalProps) {
   const {
     installment,
@@ -45,12 +47,16 @@ export function PurchaseInstallmentModal({
 
   const [formData, setFormData] = useState({
     due_days: "",
+    letter_number: "",
+    due_date: "",
     amount: "",
   });
 
   const form = useForm({
     defaultValues: {
       due_days: "",
+      letter_number: "",
+      due_date: "",
       amount: "",
     },
   });
@@ -60,21 +66,18 @@ export function PurchaseInstallmentModal({
       fetchInstallment(installmentId);
     } else {
       resetInstallment();
-      setFormData({
-        due_days: "",
-        amount: "",
-      });
-      form.reset({
-        due_days: "",
-        amount: "",
-      });
+      const empty = { due_days: "", letter_number: "", due_date: "", amount: "" };
+      setFormData(empty);
+      form.reset(empty);
     }
   }, [installmentId, fetchInstallment, resetInstallment, form]);
 
   useEffect(() => {
     if (installment && installmentId) {
       const newFormData = {
-        due_days: installment.due_days.toString(),
+        due_days: installment.due_days?.toString() ?? "",
+        letter_number: installment.letter_number ?? "",
+        due_date: installment.due_date?.slice(0, 10) ?? "",
         amount: installment.amount,
       };
       setFormData(newFormData);
@@ -86,6 +89,8 @@ export function PurchaseInstallmentModal({
     const subscription = form.watch((values) => {
       setFormData({
         due_days: values.due_days || "",
+        letter_number: values.letter_number || "",
+        due_date: values.due_date || "",
         amount: values.amount || "",
       });
     });
@@ -95,32 +100,40 @@ export function PurchaseInstallmentModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.due_days || !formData.amount) {
+    const missing = isLetter
+      ? !formData.letter_number.trim() || !formData.due_date
+      : !formData.due_days;
+    if (missing || !formData.amount) {
       errorToast("Por favor complete todos los campos");
       return;
     }
 
+    const label = isLetter ? "Letra" : "Cuota";
+    const payload = isLetter
+      ? {
+          letter_number: formData.letter_number.trim(),
+          due_date: formData.due_date,
+          amount: Number(formData.amount),
+        }
+      : {
+          due_days: Number(formData.due_days),
+          amount: Number(formData.amount),
+        };
+
     try {
       if (installmentId) {
-        await updateInstallment(installmentId, {
-          due_days: Number(formData.due_days),
-          amount: Number(formData.amount),
-        });
-        successToast("Cuota actualizada exitosamente");
+        await updateInstallment(installmentId, payload);
+        successToast(`${label} actualizada exitosamente`);
       } else {
-        await createInstallment({
-          purchase_id: purchaseId,
-          due_days: Number(formData.due_days),
-          amount: Number(formData.amount),
-        });
-        successToast("Cuota agregada exitosamente");
+        await createInstallment({ purchase_id: purchaseId, ...payload });
+        successToast(`${label} agregada exitosamente`);
       }
 
       onClose();
     } catch (error: any) {
       errorToast(
         error.response?.data?.message ||
-          `Error al ${installmentId ? "actualizar" : "agregar"} la cuota`
+          `Error al ${installmentId ? "actualizar" : "agregar"} la ${label.toLowerCase()}`
       );
     }
   };
@@ -130,12 +143,44 @@ export function PurchaseInstallmentModal({
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
           <DialogTitle>
-            {installmentId ? "Editar Cuota" : "Agregar Cuota"}
+            {installmentId ? "Editar" : "Agregar"} {isLetter ? "Letra" : "Cuota"}
           </DialogTitle>
         </DialogHeader>
 
         <Form {...form}>
           <form onSubmit={handleSubmit} className="space-y-4">
+            {isLetter ? (
+              <>
+            <FormField
+              control={form.control}
+              name="letter_number"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>N° de Letra</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Ej: 001-2025" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="due_date"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Fecha de Vencimiento</FormLabel>
+                  <FormControl>
+                    <Input type="date" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+              </>
+            ) : (
             <FormField
               control={form.control}
               name="due_days"
@@ -154,6 +199,8 @@ export function PurchaseInstallmentModal({
                 </FormItem>
               )}
             />
+
+            )}
 
             <FormField
               control={form.control}

@@ -2006,7 +2006,7 @@ export const PurchaseForm = ({
             {/* Cuotas en modo edit */}
             {mode === "edit" && (
               <GroupFormSection
-                title="Cuotas"
+                title={purchase?.payment_type === "LETRA" ? "Letras" : "Cuotas"}
                 icon={CalendarDays}
                 cols={{ sm: 1 }}
               >
@@ -2014,7 +2014,9 @@ export const PurchaseForm = ({
                   <div className="flex justify-end">
                     <Button onClick={handleAddInstallmentEdit} type="button">
                       <Plus className="h-4 w-4 mr-2" />
-                      Agregar Cuota
+                      {purchase?.payment_type === "LETRA"
+                        ? "Agregar Letra"
+                        : "Agregar Cuota"}
                     </Button>
                   </div>
                   <PurchaseInstallmentTable
@@ -2022,6 +2024,7 @@ export const PurchaseForm = ({
                     onEdit={handleEditInstallmentEdit}
                     onRefresh={onRefreshInstallments || (() => {})}
                     isCashPayment={purchase?.payment_type === "CONTADO"}
+                    isLetter={purchase?.payment_type === "LETRA"}
                   />
                 </div>
               </GroupFormSection>
@@ -2080,6 +2083,7 @@ export const PurchaseForm = ({
               onClose={handleInstallmentModalClose}
               purchaseId={purchaseId}
               installmentId={editingInstallmentId}
+              isLetter={purchase?.payment_type === "LETRA"}
             />
           )}
         </>

@@ -204,14 +204,19 @@ export interface PurchaseInstallmentResourceById {
   data: PurchaseInstallmentResource;
 }
 
+// Crédito: `due_days`. Letra: `letter_number` + `due_date`.
 export interface CreatePurchaseInstallmentRequestFull {
   purchase_id: number;
-  due_days: number;
+  due_days?: number;
+  letter_number?: string;
+  due_date?: string;
   amount: number;
 }
 
 export interface UpdatePurchaseInstallmentRequest {
   due_days?: number;
+  letter_number?: string;
+  due_date?: string;
   amount?: number;
 }
 
