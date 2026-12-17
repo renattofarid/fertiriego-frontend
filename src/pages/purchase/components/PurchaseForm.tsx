@@ -299,6 +299,13 @@ export const PurchaseForm = ({
     installmentsFromStore.some((i) => !!i.letter_number);
   const showInstallments =
     selectedPaymentType === "CREDITO" || selectedPaymentType === "LETRA";
+  // En edición, si cambian el tipo de pago se vuelven a ingresar las cuotas o
+  // letras con el mismo bloque del crear; el backend las regenera al guardar.
+  const paymentTypeChanged =
+    mode === "edit" &&
+    !!purchase?.payment_type &&
+    selectedPaymentType !== purchase.payment_type;
+  const regenInstallments = paymentTypeChanged && showInstallments;
 
   // Watch para el switch de IGV
   const watchIncludeIgv = igvForm.watch("include_igv");
@@ -572,6 +579,12 @@ export const PurchaseForm = ({
   };
 
   const calculateDetailsTotal = () => {
+    if (mode === "edit") {
+      return detailsFromStore.reduce(
+        (sum: number, d: any) => sum + (parseFloat(d.total) || 0),
+        0,
+      );
+    }
     const sum = details.reduce((sum, detail) => sum + (detail.total || 0), 0);
     return sum;
   };
@@ -872,12 +885,18 @@ export const PurchaseForm = ({
 
   // Auto-llenar cuota de 30 días cuando el pago es a crédito y cambian los detalles
   useEffect(() => {
-    if (mode !== "create") return;
+    if (mode === "edit" && !regenInstallments) {
+      if (installments.length > 0) {
+        setInstallments([]);
+        form.setValue("installments", []);
+      }
+      return;
+    }
 
     if (selectedPaymentType === "LETRA") {
       // Las letras se recalculan según el total: se conserva la cantidad,
       // número y fecha de las existentes y el monto se reparte en partes iguales.
-      const total = details.reduce((sum, d) => sum + (d.total || 0), 0);
+      const total = calculateDetailsTotal();
       if (total <= 0) {
         applyLetters([]);
         return;
@@ -898,7 +917,7 @@ export const PurchaseForm = ({
       return;
     }
 
-    const total = details.reduce((sum, d) => sum + (d.total || 0), 0);
+    const total = calculateDetailsTotal();
     if (total <= 0) {
       setInstallments([]);
       form.setValue("installments", []);
@@ -911,7 +930,7 @@ export const PurchaseForm = ({
     };
     setInstallments([autoInstallment]);
     form.setValue("installments", [autoInstallment]);
-  }, [details, selectedPaymentType, mode]);
+  }, [details, detailsFromStore, selectedPaymentType, mode, regenInstallments]);
 
   // Datos y funciones para el resumen (dependiendo del modo)
   const summaryDetails = mode === "edit" ? detailsFromStore : details;
@@ -944,8 +963,9 @@ export const PurchaseForm = ({
   };
 
   const handleFormSubmit = (data: any) => {
-    // En modo edit, solo enviar datos del formulario principal
-    if (mode === "edit") {
+    // En modo edit, solo enviar datos del formulario principal, salvo que
+    // hayan cambiado el tipo de pago: ahí se envían las nuevas cuotas/letras.
+    if (mode === "edit" && !paymentTypeChanged) {
       onSubmit(data);
       return;
     }
@@ -1011,6 +1031,11 @@ export const PurchaseForm = ({
         due_days: inst.due_days,
         amount: inst.amount,
       }));
+    }
+
+    if (mode === "edit") {
+      onSubmit({ ...data, installments: validInstallments });
+      return;
     }
 
     const apiDetails = details.map((detail) => ({
@@ -1582,7 +1607,7 @@ export const PurchaseForm = ({
             )}
 
             {/* Cuotas - Solo mostrar si es a crédito */}
-            {mode === "create" && showInstallments && (
+            {(mode === "create" || regenInstallments) && showInstallments && (
               <GroupFormSection
                 title={isLetter ? "Letras (Obligatorio)" : "Cuotas (Obligatorio)"}
                 icon={CalendarDays}
@@ -2010,7 +2035,7 @@ export const PurchaseForm = ({
             )}
 
             {/* Cuotas en modo edit */}
-            {mode === "edit" && (
+            {mode === "edit" && !regenInstallments && (
               <GroupFormSection
                 title={isLetterPurchase ? "Letras" : "Cuotas"}
                 icon={CalendarDays}
