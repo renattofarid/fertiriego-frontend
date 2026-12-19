@@ -148,6 +148,10 @@ interface InstallmentRow {
   due_date?: string;
 }
 
+// Referencia estable: un `= []` en los props crea un array nuevo en cada render
+// y, al estar en las dependencias de un efecto, provoca un bucle infinito.
+const EMPTY_LIST: any[] = [];
+
 const EMPTY_INSTALLMENT: InstallmentRow = {
   due_days: "",
   amount: "",
@@ -173,8 +177,8 @@ export const PurchaseForm = ({
   currentUserId,
   purchase,
   purchaseId,
-  detailsFromStore = [],
-  installmentsFromStore = [],
+  detailsFromStore = EMPTY_LIST,
+  installmentsFromStore = EMPTY_LIST,
   onRefreshDetails,
   onRefreshInstallments,
 }: PurchaseFormProps) => {
