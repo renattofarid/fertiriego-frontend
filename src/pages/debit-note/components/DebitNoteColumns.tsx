@@ -1,6 +1,6 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import type { DebitNoteResource } from "../lib/debit-note.interface";
-import { Pencil, FileCode2, FileArchive } from "lucide-react";
+import { FileCode2, FileArchive } from "lucide-react";
 import { Badge } from "@/components/app/badge";
 import { Button } from "@/components/app/button";
 import {
@@ -15,9 +15,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useNavigate } from "react-router-dom";
 import { DeleteButton } from "@/components/SimpleDeleteDialog";
-import { ButtonAction } from "@/components/ButtonAction";
 import ExportButtons from "@/components/ExportButtons";
 import { ColumnActions } from "@/components/SelectActions";
 import { api } from "@/lib/config";
@@ -48,7 +46,6 @@ interface DebitNoteColumnsProps {
 export const DebitNoteColumns = ({
   onDelete,
 }: DebitNoteColumnsProps): ColumnDef<DebitNoteResource>[] => {
-  const navigate = useNavigate();
 
   return [
     {
@@ -140,8 +137,6 @@ export const DebitNoteColumns = ({
       id: "actions",
       enableHiding: false,
       cell: ({ row }) => {
-        const debitNote = row.original;
-
         return (
           <ColumnActions>
             <ExportButtons
@@ -178,13 +173,6 @@ export const DebitNoteColumns = ({
                 </DropdownMenu>
               </TooltipProvider>
             )}
-            <ButtonAction
-              icon={Pencil}
-              tooltip="Editar"
-              onClick={() =>
-                navigate(`/notas-debito/actualizar/${debitNote.id}`)
-              }
-            />
             <DeleteButton onClick={() => onDelete(row.original.id)} />
           </ColumnActions>
         );

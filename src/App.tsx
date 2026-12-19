@@ -117,7 +117,6 @@ import CreditNoteEditPage from "./pages/credit-note/components/CreditNoteEditPag
 import { DEBIT_NOTE } from "./pages/debit-note/lib/debit-note.interface";
 import DebitNotePage from "./pages/debit-note/components/DebitNotePage";
 import DebitNoteAddPage from "./pages/debit-note/components/DebitNoteAddPage";
-import DebitNoteEditPage from "./pages/debit-note/components/DebitNoteEditPage";
 import { GUIDE } from "./pages/guide/lib/guide.interface";
 import GuidePage from "./pages/guide/components/GuidePage";
 import GuideAddPage from "./pages/guide/components/GuideAddPage";
@@ -1143,15 +1142,6 @@ export default function App() {
             element={
               <ProtectedRoute path={DebitNoteRoute}>
                 <DebitNoteAddPage />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/notas-debito/actualizar/:id"
-            element={
-              <ProtectedRoute path={DebitNoteRoute}>
-                <DebitNoteEditPage />
               </ProtectedRoute>
             }
           />
