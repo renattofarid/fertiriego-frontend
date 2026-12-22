@@ -1,4 +1,5 @@
 "use client";
+import { toLocalDateString } from "@/lib/utils";
 import DatePicker from "@/components/DatePicker";
 import { SearchableSelect } from "@/components/SearchableSelect";
 import { SearchableSelectAsync } from "@/components/SearchableSelectAsync";
@@ -126,13 +127,13 @@ export default function SaleOptions({
 }) {
   const handleStartDateChange = (date: Date | undefined) => {
     if (setStartDate) {
-      setStartDate(date ? date.toISOString().split("T")[0] : "");
+      setStartDate(date ? toLocalDateString(date) : "");
     }
   };
 
   const handleEndDateChange = (date: Date | undefined) => {
     if (setEndDate) {
-      setEndDate(date ? date.toISOString().split("T")[0] : "");
+      setEndDate(date ? toLocalDateString(date) : "");
     }
   };
 

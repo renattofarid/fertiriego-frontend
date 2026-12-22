@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { calcItemAmounts, roundTo4, roundTo8 } from "@/lib/saleCalculations";
-import { formatQuantityWithUnit, getDetailQuantityUnit } from "@/lib/utils";
+import { formatQuantityWithUnit, getDetailQuantityUnit, toLocalDateString } from "@/lib/utils";
 import { Button } from "@/components/app/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -126,7 +126,7 @@ export const QuotationForm = ({
     resolver: zodResolver(quotationFormSchema),
     defaultValues: {
       fecha_emision:
-        initialData?.fecha_emision || new Date().toISOString().split("T")[0],
+        initialData?.fecha_emision || toLocalDateString(),
       delivery_time: initialData?.delivery_time || "3 días hábiles",
       validity_time: initialData?.validity_time || "10 días",
       currency: initialData?.currency || "PEN",

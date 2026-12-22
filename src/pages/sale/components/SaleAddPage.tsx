@@ -1,5 +1,6 @@
 "use client";
 
+import { toLocalDateString } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import TitleFormComponent from "@/components/TitleFormComponent";
@@ -80,7 +81,7 @@ export const SaleAddPage = () => {
     customer_id: "",
     warehouse_id: "",
     document_type: "",
-    issue_date: new Date().toISOString().split("T")[0], // Formato YYYY-MM-DD
+    issue_date: toLocalDateString(), // Formato YYYY-MM-DD
     payment_type: "CONTADO",
     currency: "PEN",
     observations: "",

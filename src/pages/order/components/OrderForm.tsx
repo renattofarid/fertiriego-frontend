@@ -1,4 +1,5 @@
 "use client";
+import { addMonths } from "date-fns";
 import { useForm } from "react-hook-form";
 import {
   Form,
@@ -10,7 +11,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { calcItemAmounts, roundTo4, roundTo8 } from "@/lib/saleCalculations";
-import { formatQuantityWithUnit, getDetailQuantityUnit } from "@/lib/utils";
+import { formatQuantityWithUnit, getDetailQuantityUnit, toLocalDateString } from "@/lib/utils";
 import { Button } from "@/components/app/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -124,17 +125,9 @@ export const OrderForm = ({
 
   const form = useForm<any>({
     defaultValues: defaultValues || {
-      order_date: new Date().toISOString().split("T")[0],
-      order_expiry_date: new Date(
-        new Date().setMonth(new Date().getMonth() + 1),
-      )
-        .toISOString()
-        .split("T")[0],
-      order_delivery_date: new Date(
-        new Date().setMonth(new Date().getMonth() + 1),
-      )
-        .toISOString()
-        .split("T")[0],
+      order_date: toLocalDateString(),
+      order_expiry_date: toLocalDateString(addMonths(new Date(), 1)),
+      order_delivery_date: toLocalDateString(addMonths(new Date(), 1)),
       currency: "PEN",
       address: "",
       warehouse_id: "",

@@ -1,3 +1,4 @@
+import { toLocalDateString } from "@/lib/utils";
 import { useNavigate } from "react-router-dom";
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -91,8 +92,8 @@ const defaultValues: ShippingGuideCarrierFormValues = {
   vehicle_model: "",
   vehicle_mtc: "",
   driver_license: "",
-  issue_date: new Date().toISOString().split("T")[0],
-  transfer_start_date: new Date().toISOString().split("T")[0],
+  issue_date: toLocalDateString(),
+  transfer_start_date: toLocalDateString(),
   remittent_id: "",
   recipient_id: "",
   secondary_vehicle_id: "",

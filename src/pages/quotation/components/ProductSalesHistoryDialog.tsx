@@ -1,3 +1,4 @@
+import { parseLocalDate } from "@/lib/utils";
 import { GeneralModal } from "@/components/GeneralModal";
 import { useProductSalesHistory } from "../lib/quotation.hook";
 import { Badge } from "@/components/app/badge";
@@ -57,7 +58,7 @@ export function ProductSalesHistoryDialog({
         header: "Fecha",
         cell: ({ row }) => (
           <div className="text-sm">
-            {new Date(row.original.fecha).toLocaleDateString("es-PE")}
+            {parseLocalDate(row.original.fecha).toLocaleDateString("es-PE")}
           </div>
         ),
       },

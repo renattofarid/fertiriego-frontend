@@ -1,3 +1,4 @@
+import { toLocalDateString } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -111,7 +112,7 @@ export function ProductionDocumentBatchForm({
   const navigate = useNavigate();
 
   const today = new Date();
-  const todayStr = today.toISOString().split("T")[0];
+  const todayStr = toLocalDateString(today);
 
   const form = useForm<GlobalFormValues>({
     defaultValues: {

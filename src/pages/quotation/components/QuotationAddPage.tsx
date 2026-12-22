@@ -1,5 +1,6 @@
 "use client";
 
+import { toLocalDateString } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import TitleFormComponent from "@/components/TitleFormComponent";
@@ -25,7 +26,7 @@ export const QuotationAddPage = () => {
 
   const buildDuplicateInitialData = (source: QuotationResource): QuotationResource => ({
     ...source,
-    fecha_emision: new Date().toISOString().split("T")[0],
+    fecha_emision: toLocalDateString(),
     status: "Pendiente",
   });
 

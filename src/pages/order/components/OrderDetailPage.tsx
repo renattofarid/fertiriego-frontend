@@ -32,7 +32,7 @@ import FormWrapper from "@/components/FormWrapper";
 import { ORDER } from "../lib/order.interface";
 import FormSkeleton from "@/components/FormSkeleton";
 import TitleFormComponent from "@/components/TitleFormComponent";
-import { formatQuantityWithUnit, getDetailQuantityUnit } from "@/lib/utils";
+import { formatQuantityWithUnit, getDetailQuantityUnit, parseLocalDate } from "@/lib/utils";
 
 const statusVariant: Record<string, "yellow" | "blue" | "green" | "red" | "gray" | "default" | "secondary"> = {
   Pendiente: "yellow",
@@ -88,7 +88,7 @@ export default function OrderDetailPage() {
   const currency = order.currency === "PEN" ? "S/." : order.currency === "USD" ? "$" : "€";
 
   const formatDate = (d: string) =>
-    new Date(d).toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric" });
+    parseLocalDate(d).toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric" });
 
   const formatDateTime = (d: string) =>
     new Date(d).toLocaleString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });

@@ -1,3 +1,4 @@
+import { toLocalDateString } from "@/lib/utils";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/app/button";
 import { Plus } from "lucide-react";
@@ -16,7 +17,7 @@ export default function GuideActions({ excelEndpoint }: Props) {
     <ActionsWrapper>
       <ExportButtons
         excelEndpoint={excelEndpoint}
-        excelFileName={`guias_${new Date().toISOString().split("T")[0]}.xlsx`}
+        excelFileName={`guias_${toLocalDateString()}.xlsx`}
         size="default"
       />
       <Button onClick={() => navigate(GUIDE.ROUTE_ADD)}>

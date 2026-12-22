@@ -1,3 +1,4 @@
+import { toLocalDateString } from "@/lib/utils";
 import { useNavigate, useParams } from "react-router-dom";
 import TitleComponent from "@/components/TitleComponent";
 import {
@@ -36,7 +37,7 @@ export default function CreditNoteEditPage() {
   ): Partial<CreditNoteSchema> => ({
     sale_id: data?.sale.id.toString() || "",
     credit_note_motive_id: data?.credit_note_motive_id.toString() || "",
-    issue_date: data?.issue_date || new Date().toISOString().split("T")[0],
+    issue_date: data?.issue_date || toLocalDateString(),
     reason: data?.reason || "",
     affects_stock: data?.affects_stock ?? true,
     details:

@@ -1,3 +1,4 @@
+import { toLocalDateString } from "@/lib/utils";
 import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import WarehouseDocumentForm from "./WarehouseDocumentForm";
@@ -20,7 +21,7 @@ export default function WarehouseDocumentAddPage() {
   // Calcular valores por defecto dinámicamente
   const defaultValues = useMemo(() => {
     // Fecha actual en formato YYYY-MM-DD
-    const today = new Date().toISOString().split("T")[0];
+    const today = toLocalDateString();
 
     // Si solo hay un almacén, seleccionarlo automáticamente
     const defaultWarehouse =

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { format, parseISO, isValid } from "date-fns";
+import { format, isValid } from "date-fns";
 import { CalendarIcon, CalendarPlusIcon, X } from "lucide-react";
 import { es } from "date-fns/locale";
 
@@ -19,7 +19,7 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import { Calendar } from "@/components/ui/calendar";
-import { cn } from "@/lib/utils";
+import { cn, parseLocalDate } from "@/lib/utils";
 import {
   Tooltip,
   TooltipContent,
@@ -75,7 +75,7 @@ export default function DatePicker({
   const parsedDate = useMemo(() => {
     if (value instanceof Date) return value;
     if (typeof value === "string" && value) {
-      const d = parseISO(value);
+      const d = parseLocalDate(value);
       return isValid(d) ? d : undefined;
     }
     return undefined;

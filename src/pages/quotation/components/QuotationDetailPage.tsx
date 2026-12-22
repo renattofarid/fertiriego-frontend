@@ -34,7 +34,7 @@ import FormWrapper from "@/components/FormWrapper";
 import { QUOTATION } from "../lib/quotation.interface";
 import FormSkeleton from "@/components/FormSkeleton";
 import TitleFormComponent from "@/components/TitleFormComponent";
-import { formatQuantityWithUnit, getDetailQuantityUnit } from "@/lib/utils";
+import { formatQuantityWithUnit, getDetailQuantityUnit, parseLocalDate } from "@/lib/utils";
 
 const statusVariant: Record<string, "yellow" | "green" | "red" | "gray" | "default" | "secondary"> = {
   Pendiente: "yellow",
@@ -90,7 +90,7 @@ export default function QuotationDetailPage() {
     quotation.currency === "PEN" ? "S/." : quotation.currency === "USD" ? "$" : "€";
 
   const formatDate = (d: string) =>
-    new Date(d).toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric" });
+    parseLocalDate(d).toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric" });
 
   const formatDateTime = (d: string) =>
     new Date(d).toLocaleString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });

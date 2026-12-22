@@ -3,7 +3,7 @@ import GeneralSheet from "@/components/GeneralSheet";
 import TraceabilityTimeline from "@/components/TraceabilityTimeline";
 import { Badge } from "@/components/app/badge";
 import { Separator } from "@/components/ui/separator";
-import { formatQuantityWithUnit, getDetailQuantityUnit } from "@/lib/utils";
+import { formatQuantityWithUnit, getDetailQuantityUnit, parseLocalDate } from "@/lib/utils";
 import {
   ArrowLeftRight,
   Building2,
@@ -132,7 +132,7 @@ export default function QuoteDetailDrawer({
 
   const formatDate = (dateString?: string) => {
     if (!dateString) return "-";
-    return new Date(dateString).toLocaleDateString("es-ES", {
+    return parseLocalDate(dateString).toLocaleDateString("es-ES", {
       day: "2-digit",
       month: "2-digit",
       year: "numeric",

@@ -1,3 +1,4 @@
+import { parseLocalDate } from "@/lib/utils";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { startOfMonth, format } from "date-fns";
@@ -103,8 +104,8 @@ export default function OrderPendingReportPage() {
               <span className="font-mono font-bold">{order.order_number}</span>
               <span className="text-xs text-muted-foreground">
                 {order.order_date &&
-                !isNaN(new Date(order.order_date).getTime())
-                  ? format(new Date(order.order_date), "dd/MM/yyyy")
+                !isNaN(parseLocalDate(order.order_date).getTime())
+                  ? format(parseLocalDate(order.order_date), "dd/MM/yyyy")
                   : "-"}
               </span>
               <Badge variant="secondary" className="w-fit">

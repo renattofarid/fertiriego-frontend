@@ -1,3 +1,4 @@
+import { parseLocalDate } from "@/lib/utils";
 import { useParams } from "react-router-dom";
 import { Calendar, Truck, Package, FileCheck } from "lucide-react";
 import { Badge } from "@/components/app/badge";
@@ -38,7 +39,7 @@ export default function ShippingGuideCarrierDetailPage() {
   };
 
   const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
+    const date = parseLocalDate(dateString);
     return date.toLocaleDateString("es-ES", {
       day: "2-digit",
       month: "2-digit",

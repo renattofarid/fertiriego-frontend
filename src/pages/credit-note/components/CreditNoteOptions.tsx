@@ -1,3 +1,4 @@
+import { toLocalDateString } from "@/lib/utils";
 import DatePicker from "@/components/DatePicker";
 import FilterWrapper from "@/components/FilterWrapper";
 import { SearchableSelect } from "@/components/SearchableSelect";
@@ -96,7 +97,7 @@ export default function CreditNoteOptions({
 
   const handleDateChange =
     (setter: (date: string) => void) => (date: Date | undefined) => {
-      setter(date ? date.toISOString().split("T")[0] : "");
+      setter(date ? toLocalDateString(date) : "");
     };
 
   const activeExtraCount = [

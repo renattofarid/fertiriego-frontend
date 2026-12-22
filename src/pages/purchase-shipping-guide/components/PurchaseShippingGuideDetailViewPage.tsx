@@ -1,3 +1,4 @@
+import { parseLocalDate } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { usePurchaseShippingGuideStore } from "../lib/purchase-shipping-guide.store";
@@ -165,7 +166,7 @@ export const PurchaseShippingGuideDetailViewPage = () => {
                   Fecha de Emisión
                 </span>
                 <p className="font-semibold">
-                  {new Date(guide.issue_date).toLocaleDateString("es-ES", {
+                  {parseLocalDate(guide.issue_date).toLocaleDateString("es-ES", {
                     day: "2-digit",
                     month: "2-digit",
                     year: "numeric",
@@ -177,7 +178,7 @@ export const PurchaseShippingGuideDetailViewPage = () => {
                   Fecha de Traslado
                 </span>
                 <p className="font-semibold">
-                  {new Date(guide.transfer_date).toLocaleDateString("es-ES", {
+                  {parseLocalDate(guide.transfer_date).toLocaleDateString("es-ES", {
                     day: "2-digit",
                     month: "2-digit",
                     year: "numeric",

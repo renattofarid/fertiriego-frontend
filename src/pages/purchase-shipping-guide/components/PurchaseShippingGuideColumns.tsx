@@ -1,3 +1,4 @@
+import { parseLocalDate } from "@/lib/utils";
 import { Badge } from "@/components/app/badge";
 import { Pencil, Eye, Link as LinkIcon } from "lucide-react";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -56,7 +57,7 @@ export const getPurchaseShippingGuideColumns = ({
     accessorKey: "issue_date",
     header: "F. Emisión",
     cell: ({ row }) => {
-      const date = new Date(row.original.issue_date);
+      const date = parseLocalDate(row.original.issue_date);
       return <div>{date.toLocaleDateString("es-ES")}</div>;
     },
   },
@@ -64,7 +65,7 @@ export const getPurchaseShippingGuideColumns = ({
     accessorKey: "transfer_date",
     header: "F. Traslado",
     cell: ({ row }) => {
-      const date = new Date(row.original.transfer_date);
+      const date = parseLocalDate(row.original.transfer_date);
       return <div>{date.toLocaleDateString("es-ES")}</div>;
     },
   },

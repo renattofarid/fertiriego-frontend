@@ -1,5 +1,6 @@
 "use client";
 
+import { parseLocalDate } from "@/lib/utils";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { useSaleById } from "../lib/sale.hook";
@@ -89,7 +90,7 @@ export default function SaleManagePage() {
   const paidPercent = totalAmount > 0 ? Math.min(100, (totalPaid / totalAmount) * 100) : 0;
 
   const formatDate = (d: string) =>
-    new Date(d).toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric" });
+    parseLocalDate(d).toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric" });
 
   const formatDateTime = (d: string) =>
     new Date(d).toLocaleString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });

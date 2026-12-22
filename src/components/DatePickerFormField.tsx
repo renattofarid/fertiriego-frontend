@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { format, parseISO, isValid } from "date-fns";
+import { format, isValid } from "date-fns";
 import { CalendarIcon, CalendarPlusIcon } from "lucide-react";
 import { es } from "date-fns/locale";
 import type { Control, FieldValues, Path } from "react-hook-form";
@@ -27,7 +27,7 @@ import {
   FormDescription,
   FormMessage,
 } from "@/components/ui/form";
-import { cn } from "@/lib/utils";
+import { cn, parseLocalDate } from "@/lib/utils";
 import type { Matcher } from "react-day-picker";
 
 function useIsMobile() {
@@ -74,7 +74,7 @@ export function DatePickerFormField<T extends FieldValues>({
   const parsedDate = useMemo(() => {
     if ((field.value as unknown) instanceof Date) return field.value;
     if (typeof field.value === "string") {
-      const d = parseISO(field.value);
+      const d = parseLocalDate(field.value);
       return isValid(d) ? d : undefined;
     }
     return undefined;

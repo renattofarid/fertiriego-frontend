@@ -1,5 +1,6 @@
 "use client";
 
+import { toLocalDateString } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import TitleFormComponent from "@/components/TitleFormComponent";
@@ -20,7 +21,7 @@ import PageWrapper from "@/components/PageWrapper";
 import { useSidebar } from "@/components/ui/sidebar";
 
 const mapGuideToDefaultValues = (guide: GuideResource): Partial<GuideSchema> => {
-  const today = new Date().toISOString().split("T")[0];
+  const today = toLocalDateString();
   return {
     warehouse_id: guide.warehouse?.id?.toString() || "",
     issue_date: today,

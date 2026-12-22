@@ -1,3 +1,4 @@
+import { parseLocalDate } from "@/lib/utils";
 import { GeneralModal } from "@/components/GeneralModal";
 import {
   useProductSalesHistory,
@@ -97,7 +98,7 @@ export function ProductHistoryDialog({
         header: "Fecha",
         cell: ({ row }) => (
           <div className="text-sm">
-            {new Date(row.original.fecha).toLocaleDateString("es-PE")}
+            {parseLocalDate(row.original.fecha).toLocaleDateString("es-PE")}
           </div>
         ),
       },
@@ -199,7 +200,7 @@ export function ProductHistoryDialog({
         header: "Fecha",
         cell: ({ row }) => (
           <div className="text-sm">
-            {new Date(row.original.fecha).toLocaleDateString("es-PE")}
+            {parseLocalDate(row.original.fecha).toLocaleDateString("es-PE")}
           </div>
         ),
       },

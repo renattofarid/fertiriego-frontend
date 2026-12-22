@@ -1,5 +1,6 @@
 "use client";
 
+import { toLocalDateString } from "@/lib/utils";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -76,7 +77,7 @@ export const CreditNoteForm = ({
     resolver: zodResolver(creditNoteSchema),
     defaultValues: {
       sale_id: "",
-      issue_date: new Date().toISOString().split("T")[0],
+      issue_date: toLocalDateString(),
       credit_note_motive_id: "",
       reason: "",
       affects_stock: true,

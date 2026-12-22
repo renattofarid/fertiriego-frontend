@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import type { SaleResource } from "../lib/sale.interface";
 import TraceabilityTimeline from "@/components/TraceabilityTimeline";
-import { formatQuantityWithUnit, getDetailQuantityUnit } from "@/lib/utils";
+import { formatQuantityWithUnit, getDetailQuantityUnit, parseLocalDate } from "@/lib/utils";
 
 interface SaleDetailSheetProps {
   sale: SaleResource | null;
@@ -52,7 +52,7 @@ export default function SaleDetailSheet({ sale, open, onClose }: SaleDetailSheet
     sale.currency === "PEN" ? "S/." : sale.currency === "USD" ? "$" : "€";
 
   const formatDate = (dateString: string) =>
-    new Date(dateString).toLocaleDateString("es-ES", {
+    parseLocalDate(dateString).toLocaleDateString("es-ES", {
       day: "2-digit",
       month: "2-digit",
       year: "numeric",

@@ -1,3 +1,4 @@
+import { toLocalDateString } from "@/lib/utils";
 import { useNavigate } from "react-router-dom";
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -162,7 +163,7 @@ export function ProductionDocumentForm({
   const [checkingStock, setCheckingStock] = useState(false);
 
   const today = new Date();
-  const todayStr = today.toISOString().split("T")[0];
+  const todayStr = toLocalDateString(today);
 
   const form = useForm<ProductionDocumentFormValues>({
     resolver: zodResolver(

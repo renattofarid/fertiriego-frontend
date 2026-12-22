@@ -1,3 +1,4 @@
+import { parseLocalDate } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import FormWrapper from "@/components/FormWrapper";
@@ -235,7 +236,7 @@ export default function WarehouseDocumentDetailPage() {
               Fecha del Documento
             </span>
             <p className="font-semibold">
-              {new Date(document.document_date).toLocaleDateString("es-ES", {
+              {parseLocalDate(document.document_date).toLocaleDateString("es-ES", {
                 day: "2-digit",
                 month: "2-digit",
                 year: "numeric",

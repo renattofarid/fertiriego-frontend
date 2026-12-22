@@ -1,3 +1,4 @@
+import { parseLocalDate } from "@/lib/utils";
 import { Bell } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -130,7 +131,7 @@ export function NotificationPopover() {
                               notification.due_days
                             )}`}
                           >
-                            {new Date(notification.due_date).toLocaleDateString(
+                            {parseLocalDate(notification.due_date).toLocaleDateString(
                               "es-ES",
                               {
                                 day: "2-digit",

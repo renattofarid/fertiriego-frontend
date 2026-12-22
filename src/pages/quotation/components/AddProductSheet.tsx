@@ -1,4 +1,5 @@
-  import GeneralSheet from "@/components/GeneralSheet";
+import { toLocalDateString } from "@/lib/utils";
+import GeneralSheet from "@/components/GeneralSheet";
   import { calcItemAmounts, roundTo8 } from "@/lib/saleCalculations";
   import { Button } from "@/components/app/button";
   import { FormSelect } from "@/components/FormSelect";
@@ -88,7 +89,7 @@
     // Precisión completa del valor unitario (sin IGV) para enviar al backend
     const fullPrecisionUnitValue = useRef<number | null>(null);
 
-    const today = new Date().toISOString().split("T")[0];
+    const today = toLocalDateString();
     const { data: exchangeRateData } = useSunatExchangeRate(today);
     const EXCHANGE_RATE = exchangeRateData?.venta || 3.80;
 

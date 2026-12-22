@@ -30,7 +30,7 @@ import FormWrapper from "@/components/FormWrapper";
 import FormSkeleton from "@/components/FormSkeleton";
 import TitleFormComponent from "@/components/TitleFormComponent";
 import { GroupFormSection } from "@/components/GroupFormSection";
-import { formatQuantityWithUnit, getDetailQuantityUnit } from "@/lib/utils";
+import { formatQuantityWithUnit, getDetailQuantityUnit, parseLocalDate } from "@/lib/utils";
 
 function getPersonName(person: Carrier): string {
   if (person.type_person === "JURIDICA" || !person.names) {
@@ -70,7 +70,7 @@ export default function GuideDetailPage() {
   };
 
   const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
+    const date = parseLocalDate(dateString);
     return date.toLocaleDateString("es-ES", {
       day: "2-digit",
       month: "2-digit",

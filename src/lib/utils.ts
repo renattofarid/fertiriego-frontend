@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { parse } from "date-fns";
+import { format, parse } from "date-fns";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -15,6 +15,15 @@ export function parseLocalDate(value: string): Date {
   const m = /^(\d{4})-(\d{2})-(\d{2})(?:T00:00:00(?:\.0+)?Z?)?$/.exec(value);
   if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
   return new Date(value);
+}
+
+/**
+ * Devuelve la fecha "yyyy-MM-dd" en hora LOCAL (por defecto, hoy).
+ * No usar `toISOString().split("T")[0]`: da la fecha en UTC y en Perú (UTC-5)
+ * desde las 7 p. m. ya devuelve el día siguiente.
+ */
+export function toLocalDateString(date: Date = new Date()): string {
+  return format(date, "yyyy-MM-dd");
 }
 
 export function formatDateSafe(

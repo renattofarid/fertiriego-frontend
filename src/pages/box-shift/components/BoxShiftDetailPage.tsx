@@ -1,3 +1,4 @@
+import { parseLocalDate } from "@/lib/utils";
 import { useParams } from "react-router-dom";
 import { useBoxShiftById } from "../lib/box-shift.hook";
 import { useBoxMovement } from "@/pages/box-movement/lib/box-movement.hook";
@@ -301,7 +302,7 @@ export default function BoxShiftDetailPage() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-base font-medium">
-                    {new Date(selectedMovement.movement_date).toLocaleString(
+                    {parseLocalDate(selectedMovement.movement_date).toLocaleString(
                       "es-ES",
                       {
                         year: "numeric",

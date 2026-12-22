@@ -1,5 +1,6 @@
 "use client";
 
+import { toLocalDateString } from "@/lib/utils";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import TitleFormComponent from "@/components/TitleFormComponent";
@@ -17,8 +18,8 @@ export const PurchaseShippingGuideAddPage = () => {
   const { createGuide } = usePurchaseShippingGuideStore();
 
   const getDefaultValues = (): Partial<PurchaseShippingGuideSchema> => ({
-    issue_date: new Date().toISOString().split("T")[0],
-    transfer_date: new Date().toISOString().split("T")[0],
+    issue_date: toLocalDateString(),
+    transfer_date: toLocalDateString(),
     motive: "",
     carrier_id: "",
     carrier_name: "",

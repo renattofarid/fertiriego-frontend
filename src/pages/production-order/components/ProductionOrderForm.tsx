@@ -1,3 +1,4 @@
+import { toLocalDateString } from "@/lib/utils";
 import { useNavigate } from "react-router-dom";
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -320,7 +321,7 @@ export function ProductionOrderForm({
   const navigate = useNavigate();
 
   const today = new Date();
-  const todayStr = today.toISOString().split("T")[0];
+  const todayStr = toLocalDateString(today);
 
   const defaultValues: ProductionOrderFormValues = {
     warehouse_origin_id: "",
